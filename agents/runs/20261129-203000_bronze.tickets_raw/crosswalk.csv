@@ -1,0 +1,62 @@
+field,raw_value,value,why
+category,a/c,HVAC,abbreviation
+category,ac,HVAC,abbreviation
+category,air conditioning,HVAC,synonym
+category,climate control,HVAC,synonym
+category,heating cooling,HVAC,synonym
+category,heating/cooling,HVAC,synonym
+category,hvac,HVAC,case variant
+category,hvac system,HVAC,variant
+category,access control,Security,access control is a security function
+category,badge/access,Security,badge access is a security function
+category,security,Security,case variant
+category,security systems,Security,variant
+category,cleaning,Cleaning,case variant
+category,janitorial,Cleaning,synonym
+category,housekeeping,Cleaning,synonym
+category,connectivity,IT/Network,synonym (medium confidence)
+category,it,IT/Network,abbreviation
+category,it/network,IT/Network,case variant
+category,it support,IT/Network,synonym
+category,network,IT/Network,case variant
+category,wifi,IT/Network,synonym
+category,elec,Electrical,abbreviation
+category,electrical,Electrical,case variant
+category,electrical systems,Electrical,variant
+category,power,Electrical,synonym (medium confidence)
+category,power issue,Electrical,synonym (medium confidence)
+category,elevator,Elevator,case variant
+category,elevator/escalator,Elevator,variant
+category,lift,Elevator,synonym
+category,vertical transport,Elevator,synonym
+category,exterminator,Pest Control,trade name
+category,pest,Pest Control,short form
+category,pest control,Pest Control,case variant
+category,fire alarm,Fire Safety,fire safety system
+category,fire safety,Fire Safety,case variant
+category,fire/safety,Fire Safety,variant
+category,sprinkler,Fire Safety,fire suppression (medium confidence)
+category,general,General Maintenance,assumed short form (medium confidence)
+category,general maintenance,General Maintenance,case variant
+category,maintenance,General Maintenance,short form
+category,misc,Other,abbreviation
+category,other,Other,case variant
+category,plumbing,Plumbing,case variant
+category,plumbing issue,Plumbing,variant
+category,water issue,Plumbing,synonym (medium confidence)
+category,water/plumbing,Plumbing,variant
+priority,low,Low,case variant
+priority,lo,Low,abbreviation
+priority,medium,Medium,case variant
+priority,med,Medium,abbreviation
+priority,normal,Medium,synonym (medium confidence; see questions)
+priority,high,High,case variant
+priority,hi,High,abbreviation
+priority,critical,Critical,case variant
+priority,crit,Critical,abbreviation
+status,open,Open,case variant
+status,in progress,In Progress,case variant
+status,escalated,Escalated,case variant
+status,pending vendor,Pending Vendor,case variant
+status,resolved,Resolved,case variant
+status,closed,Closed,case variant

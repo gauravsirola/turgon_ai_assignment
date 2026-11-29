@@ -1,0 +1,63 @@
+key: [ticket_id]
+quarantine:
+  - reason: ticket_id missing or placeholder (blank, NULL, N/A, or digits only; not TKT-<digits>)
+    where: "b.ticket_id !~ '^TKT-[0-9]+$' or b.ticket_id is null"
+    expected_rows: 26
+  - reason: obvious test/junk record (description like 'asdfasdfasdf', 'IGNORE THIS ROW', 'duplicate entry please delete', 'test'; category like 'DELETE ME', 'asdf', 'test')
+    where: "lower(trim(b.description)) in ('duplicate entry please delete','asdfasdfasdf','test','ignore this row','.') or lower(trim(b.category)) in ('delete me','asdf','test')"
+    expected_rows: 4 beyond the bad-key rows
+columns:
+  ticket_id: {type: text, format: '^TKT-[0-9]+$', unique: true, not_null: true}
+  created_at: {type: timestamp, nullable: true, note: 'placeholders 00/00/0000, TBD, asap, not a date, blank become null (about 30 rows, mostly junk). Numeric dates are MM/DD/YYYY (no first field >12 in any slash or dash form). Epoch seconds are read as UTC.', check: "created_at between '2023-12-31' and '2025-08-01'"}
+  resolved_at: {type: timestamp, nullable: true, note: 'blank (4939 rows) means not resolved; ???, never, pending become null', check: "resolved_at between '2023-12-31' and '2025-08-01'"}
+  category: {allowed: [Plumbing, Electrical, HVAC, Elevator, Security, Fire Safety, Pest Control, Cleaning, IT/Network, General Maintenance, Other], nullable: false_after_quarantine, note: 'normalised through the crosswalk; 50 rows (TKT-11230..11279) have category and description swapped and are un-swapped'}
+  priority: {allowed: [Low, Medium, High, Critical], nullable: true, note: '1080 blank rows stay null; urgent!!!, ASAP, ???, null appear only in junk rows'}
+  status: {allowed: [Open, In Progress, Escalated, Pending Vendor, Resolved, Closed], nullable: true}
+  building: {type: text, nullable: true, note: '17 real sites; ???, unknown, blank, test building become null'}
+  description: {type: text, nullable: true, note: '117 blank and 4 other placeholder values become null. Short real values (pipe burst, cold) are kept.'}
+  submitted_by: {type: text, nullable: true, note: 'name variants (John Smith / J. Smith / john smith) are not merged; see questions'}
+  assigned_to: {type: text, nullable: true, note: 'blank (3122 rows) becomes null; 7 distinct teams or vendors'}
+  resolution_notes: {type: text, nullable: true}
+  cost: {type: 'numeric(12,2)', nullable: true, note: 'strip $; N/A, TBD, error, NULL, blank become null', check: 'cost >= 0 (warn: 195 negative values)'}
+  sla_hours: {type: int, nullable: true, note: 'N/A, NULL, blank become null', check: 'sla_hours > 0 (warn: 0 on 484 rows, -1 on 9 rows; 999 on 557 rows looks like a sentinel)'}
+cross_column:
+  - name: resolved_before_created
+    columns: [created_at, resolved_at]
+    severity: warn
+    sql: "select count(*) from silver_next.tickets where resolved_at < created_at"
+    observed: 1866 of 5319 rows with both dates
+  - name: open_status_has_resolved_at
+    columns: [status, resolved_at]
+    severity: warn
+    sql: "select count(*) from silver_next.tickets where status in ('Open','In Progress','Escalated','Pending Vendor') and resolved_at is not null"
+    observed: 2127
+  - name: closed_status_missing_resolved_at
+    columns: [status, resolved_at]
+    severity: warn
+    sql: "select count(*) from silver_next.tickets where status in ('Resolved','Closed') and resolved_at is null"
+    observed: 100
+  - name: negative_cost
+    columns: [cost]
+    severity: warn
+    sql: "select count(*) from silver_next.tickets where cost < 0"
+    observed: 195
+  - name: sla_sentinel_values
+    columns: [sla_hours]
+    severity: warn
+    sql: "select count(*) from silver_next.tickets where sla_hours <= 0 or sla_hours = 999"
+    observed: 1050
+  - name: category_description_swapped_in_source
+    columns: [category, description]
+    severity: warn
+    sql: "select count(*) from silver_next.tickets t join bronze.tickets_raw b using (ticket_id) where lower(trim(b.category)) not in (select raw_value from silver_next.crosswalk where field='category') and lower(trim(b.description)) in (select raw_value from silver_next.crosswalk where field='category')"
+    observed: 50
+  - name: ticket_id_unique
+    columns: [ticket_id]
+    severity: error
+    sql: "select count(*) - count(distinct ticket_id) from silver_next.tickets"
+    observed: 0 after quarantine (real ids are unique; the only duplicates are placeholder keys)
+  - name: building_in_description_differs
+    columns: [building, description]
+    severity: warn
+    sql: "select count(*) from silver_next.tickets t where exists (select 1 from silver_next.tickets o where o.building is not null and o.building <> t.building and t.description like '%'||o.building||'%')"
+    observed: 0 (checked on bronze; no mismatch found)
