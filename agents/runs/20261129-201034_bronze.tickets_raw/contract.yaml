@@ -1,0 +1,72 @@
+table: silver_next.tickets
+source: bronze.tickets_raw
+key: [ticket_id]
+quarantine:
+  - reason: invalid_ticket_id
+    where: "b.ticket_id is null or upper(trim(b.ticket_id)) !~ '^TKT-[0-9]{4,5}$'"
+    note: "26 rows: N/A, blank, NULL, or bare 2-digit ids (15, 20, 90, 97). All are junk rows."
+  - reason: test_or_junk_row
+    where: "lower(trim(b.description)) in ('ignore this row','asdfasdfasdf','duplicate entry please delete') or lower(trim(b.category)) in ('delete me','test','asdf') or lower(trim(b.building)) = 'test building'"
+    note: "4 rows with well-formed ids (TKT-11208, 11228, 11229, 11203) that are clearly test data. TKT-11237 is NOT quarantined: real-looking row with blank category."
+allowed_values:
+  category: [Plumbing, Electrical, HVAC, IT/Network, Elevator, Fire/Safety, Pest Control, Janitorial, Security/Access, General Maintenance, Other]
+  priority: [Critical, High, Medium, Low]
+  status: [Open, In Progress, Pending Vendor, Escalated, Resolved, Closed]
+checks:
+  - name: ticket_id_unique
+    stage: silver
+    severity: error
+    sql: "select count(*) - count(distinct ticket_id) from silver_next.tickets"
+  - name: ticket_id_format
+    stage: silver
+    severity: error
+    sql: "select count(*) from silver_next.tickets where ticket_id !~ '^TKT-[0-9]{4,5}$'"
+  - name: category_unmapped
+    stage: silver
+    severity: error
+    sql: "select count(*) from bronze.tickets_raw b where ops.nul(b.category) is not null and lower(trim(b.category)) not in (select raw_value from silver_next.crosswalk where field='category') and upper(trim(b.ticket_id)) ~ '^TKT-[0-9]{4,5}$'"
+  - name: priority_unmapped
+    stage: silver
+    severity: error
+    sql: "select count(*) from bronze.tickets_raw b where ops.nul(b.priority) is not null and lower(trim(b.priority)) not in (select raw_value from silver_next.crosswalk where field='priority') and upper(trim(b.ticket_id)) ~ '^TKT-[0-9]{4,5}$'"
+  - name: status_unmapped
+    stage: silver
+    severity: error
+    sql: "select count(*) from bronze.tickets_raw b where ops.nul(b.status) is not null and lower(trim(b.status)) not in (select raw_value from silver_next.crosswalk where field='status') and upper(trim(b.ticket_id)) ~ '^TKT-[0-9]{4,5}$'"
+  - name: created_at_unparsed
+    stage: silver
+    severity: error
+    sql: "select count(*) from silver_next.tickets s join bronze.tickets_raw b using (_row_no) where ops.nul(b.created_at) is not null and s.created_at is null"
+  - name: resolved_at_unparsed
+    stage: silver
+    severity: error
+    sql: "select count(*) from silver_next.tickets s join bronze.tickets_raw b using (_row_no) where ops.nul(b.resolved_at) is not null and s.resolved_at is null"
+  - name: resolved_before_created
+    stage: silver
+    severity: warn
+    sql: "select count(*) from silver_next.tickets where resolved_at < created_at"
+    note: "~1866 rows (about 18%) at profiling time. Flagged, not fixed."
+  - name: open_status_with_resolved_at
+    stage: silver
+    severity: warn
+    sql: "select count(*) from silver_next.tickets where status in ('Open','In Progress','Pending Vendor','Escalated') and resolved_at is not null"
+    note: "~2127 rows at profiling time."
+  - name: closed_status_without_resolved_at
+    stage: silver
+    severity: warn
+    sql: "select count(*) from silver_next.tickets where status in ('Resolved','Closed') and resolved_at is null"
+    note: "~100 rows at profiling time."
+  - name: negative_cost
+    stage: silver
+    severity: warn
+    sql: "select count(*) from silver_next.tickets where cost < 0"
+    note: "~193 rows; -1 (192) and -999 look like sentinels. Not altered."
+  - name: sla_hours_sentinel_values
+    stage: silver
+    severity: warn
+    sql: "select count(*) from silver_next.tickets where sla_hours in (-1, 0, 999)"
+  - name: resolution_notes_vs_status
+    stage: silver
+    severity: warn
+    sql: "select count(*) from silver_next.tickets where status in ('Open','Escalated') and resolution_notes ~* '^(resolved|completed|fixed|done)'"
+    note: "Resolution notes claiming completion on tickets not resolved."

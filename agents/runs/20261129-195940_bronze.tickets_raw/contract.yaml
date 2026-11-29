@@ -1,0 +1,64 @@
+table: silver_next.tickets
+source: bronze.tickets_raw
+key: [ticket_id]
+key_rules:
+  format: '^TKT-[0-9]+$'
+  unique: true   # valid ids are unique in bronze (10,254 valid rows, no duplicate valid ids); the only duplicate ids are blank/N/A/NULL junk rows
+quarantine:
+  - reason: invalid_ticket_id
+    where: "b.ticket_id is null or b.ticket_id !~ '^TKT-[0-9]+$'"   # 26 rows: '', 'N/A', 'NULL', '15','20','90','97'
+  - reason: test_or_junk_row
+    where: "lower(trim(b.category)) in ('delete me','test','asdf') or lower(trim(b.building)) = 'test building' or trim(b.description) in ('IGNORE THIS ROW','asdfasdfasdf','duplicate entry please delete')"   # catches 4 more rows with valid-looking ids (TKT-11203, 11208, 11228, 11229)
+allowed_values:
+  category: [Security, Plumbing, Pest Control, Cleaning, Elevator, Electrical, Fire Safety, General Maintenance, IT/Network, HVAC, Other]
+  priority: [Critical, High, Medium, Low]
+  status: [Open, In Progress, Escalated, Pending Vendor, Resolved, Closed]
+checks:
+  - name: ticket_id_unique
+    stage: silver
+    severity: error
+    sql: "select count(*) from (select ticket_id from silver_next.tickets group by 1 having count(*)>1) x"
+  - name: unmapped_category
+    stage: silver
+    severity: warn
+    sql: "select count(*) from bronze.tickets_raw b where ops.nul(b.category) is not null and b.ticket_id ~ '^TKT-[0-9]+$' and not exists (select 1 from silver_next.crosswalk cw where cw.field='category' and cw.raw_value=lower(trim(b.category)))"
+  - name: unmapped_priority
+    stage: silver
+    severity: warn
+    sql: "select count(*) from bronze.tickets_raw b where ops.nul(b.priority) is not null and b.ticket_id ~ '^TKT-[0-9]+$' and not exists (select 1 from silver_next.crosswalk cw where cw.field='priority' and cw.raw_value=lower(trim(b.priority)))"
+  - name: unmapped_status
+    stage: silver
+    severity: warn
+    sql: "select count(*) from bronze.tickets_raw b where ops.nul(b.status) is not null and b.ticket_id ~ '^TKT-[0-9]+$' and not exists (select 1 from silver_next.crosswalk cw where cw.field='status' and cw.raw_value=lower(trim(b.status)))"
+  - name: unparsed_created_at
+    stage: silver
+    severity: warn
+    sql: "select count(*) from silver_next.tickets where created_at is null"   # 3 valid-id rows in profiling
+  - name: resolved_before_created
+    stage: silver
+    severity: warn   # flag only, not fixed; ~1,866 rows
+    sql: "select count(*) from silver_next.tickets where resolved_at < created_at"
+  - name: open_status_with_resolved_at
+    stage: silver
+    severity: warn   # flag only; ~2,127 rows with Open/In Progress/Escalated/Pending Vendor but resolved_at set
+    sql: "select count(*) from silver_next.tickets where status in ('Open','In Progress','Escalated','Pending Vendor') and resolved_at is not null"
+  - name: closed_without_resolved_at
+    stage: silver
+    severity: warn   # flag only; ~100 rows
+    sql: "select count(*) from silver_next.tickets where status in ('Resolved','Closed') and resolved_at is null"
+  - name: negative_cost
+    stage: silver
+    severity: warn   # -1 (192 rows) and -999 (3 rows); not fixed
+    sql: "select count(*) from silver_next.tickets where cost < 0"
+  - name: negative_sla_hours
+    stage: silver
+    severity: warn
+    sql: "select count(*) from silver_next.tickets where sla_hours < 0"
+  - name: sla_sentinel_like
+    stage: silver
+    severity: warn   # 0 (484 rows) and 999 (557 rows) look like placeholders
+    sql: "select count(*) from silver_next.tickets where sla_hours in (0, 999)"
+  - name: future_created_at
+    stage: silver
+    severity: warn
+    sql: "select count(*) from silver_next.tickets where created_at > now()"

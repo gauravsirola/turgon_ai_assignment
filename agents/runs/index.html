@@ -1,0 +1,54 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Agent runs</title><style>
+:root { --bg:#fafaf8; --fg:#1c1c1a; --mute:#6b6b66; --card:#fff;
+  --line:#e2e2dc; --code:#f3f3ef; --sql:#1f5fa8; --cls:#7a3fa0;
+  --sub:#1d7a4a; --bad:#b3261e; --gen:#fff1cc; --genline:#d9a62e; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#141413; --fg:#ecece6; --mute:#9a9a92; --card:#1c1c1a;
+    --line:#33332f; --code:#242421; --sql:#7db1ee; --cls:#c39be0;
+    --sub:#6fcf9a; --bad:#f2918b; --gen:#3a2f10; --genline:#b8922f; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg);
+  font:15px/1.5 system-ui, sans-serif; }
+main { max-width:980px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:22px; margin:0 0 4px; }
+h2 { font-size:17px; margin:32px 0 10px; }
+h3 { font-size:14px; margin:20px 0 8px; color:var(--mute); }
+a { color:var(--sql); }
+.sub { color:var(--mute); margin:0 0 16px; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+.chip { background:var(--card); border:1px solid var(--line);
+  border-radius:8px; padding:6px 12px; }
+.chip b { display:block; font-size:18px; }
+.chip span { color:var(--mute); font-size:12px; }
+.step, .say { background:var(--card); border:1px solid var(--line);
+  border-radius:8px; padding:10px 12px; margin:8px 0; }
+.say { color:var(--mute); font-style:italic; }
+.gen { background:var(--gen); border-left:3px solid var(--genline);
+  border-radius:4px; padding:6px 10px; margin:4px 0; }
+body.nohl .gen { background:none; border-left-color:transparent; }
+.think { white-space:pre-wrap; }
+.lbl { font:600 11px ui-monospace, monospace; color:var(--mute);
+  display:block; margin-bottom:2px; text-transform:uppercase; }
+.tok { font-weight:400; color:var(--mute); font-size:12px; margin-left:8px; }
+.bar { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+button { font:inherit; background:var(--card); color:var(--fg);
+  border:1px solid var(--line); border-radius:8px; padding:6px 14px;
+  cursor:pointer; }
+button:hover { border-color:var(--genline); }
+[hidden] { display:none !important; }
+.tool { font:600 12px ui-monospace, monospace; border-radius:4px;
+  padding:2px 8px; border:1px solid currentColor; }
+.t-run_sql { color:var(--sql); } .t-classify { color:var(--cls); }
+.t-submit { color:var(--sub); }
+pre { background:var(--code); border-radius:6px; padding:10px;
+  overflow-x:auto; font:12.5px/1.45 ui-monospace, monospace; margin:8px 0; }
+details { margin-top:6px; }
+summary { cursor:pointer; color:var(--mute); }
+table { border-collapse:collapse; width:100%; font-size:13px; margin:8px 0; }
+th, td { text-align:left; padding:4px 8px; border-bottom:1px solid var(--line);
+  vertical-align:top; }
+th { color:var(--mute); font-weight:600; }
+.scroll { overflow-x:auto; max-height:420px; overflow-y:auto; }
+.no { color:var(--bad); }
+p { margin:6px 0; }
+</style><main><h1>Agent runs</h1><table><tr><th>run</th><th>turns</th><th>time</th><th>cost</th><th>submitted</th></tr><tr><td><a href='20261130-first_bronze.tickets_raw/report.html'>20261130-first_bronze.tickets_raw</a></td><td>11</td><td>102 s</td><td>$0.5373</td><td>yes</td></tr><tr><td><a href='20261129-202033_bronze.tickets_raw/report.html'>20261129-202033_bronze.tickets_raw</a></td><td>12</td><td>111 s</td><td>$0.2503</td><td>yes</td></tr><tr><td><a href='20261129-201856_bronze.tickets_raw/report.html'>20261129-201856_bronze.tickets_raw</a></td><td>12</td><td>66 s</td><td>$0.1787</td><td>no</td></tr><tr><td><a href='20261129-201254_bronze.tickets_raw/report.html'>20261129-201254_bronze.tickets_raw</a></td><td>7</td><td>82 s</td><td>$0.1851</td><td>yes</td></tr><tr><td><a href='20261129-201034_bronze.tickets_raw/report.html'>20261129-201034_bronze.tickets_raw</a></td><td>9</td><td>97 s</td><td>$0.4059</td><td>yes</td></tr><tr><td><a href='20261129-200541_bronze.tickets_raw/report.html'>20261129-200541_bronze.tickets_raw</a></td><td>12</td><td>72 s</td><td>$0.5462</td><td>no</td></tr><tr><td><a href='20261129-195940_bronze.tickets_raw/report.html'>20261129-195940_bronze.tickets_raw</a></td><td>7</td><td>87 s</td><td>$0.3458</td><td>yes</td></tr></table></main></html>

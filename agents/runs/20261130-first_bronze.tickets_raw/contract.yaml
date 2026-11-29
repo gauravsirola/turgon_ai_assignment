@@ -1,0 +1,65 @@
+table: silver_next.tickets
+source: bronze.tickets_raw
+key: [ticket_id]
+quarantine:
+  - reason: invalid_ticket_id
+    where: "upper(trim(b.ticket_id)) !~ '^TKT-[0-9]+$'"
+    note: "23 rows: blank, N/A, NULL, or bare numbers (15, 20, 90, 97). All are junk rows."
+  - reason: test_or_junk_row
+    where: "lower(trim(b.description)) in ('ignore this row','duplicate entry please delete','asdfasdfasdf','test') or lower(trim(b.category)) in ('test','asdf','delete me')"
+    note: "4 rows with valid-looking ids (TKT-11203, 11208, 11228, 11229) but test/junk content. Rule is content-based; review the list."
+allowed_values:
+  category: [Electrical, HVAC, Plumbing, Fire Safety, Security, Elevator, IT/Network, Pest Control, Cleaning, General Maintenance, Other]
+  priority: [Low, Medium, High, Critical]
+  status: [Open, In Progress, Pending Vendor, Escalated, Resolved, Closed]
+checks:
+  - name: ticket_id_unique
+    stage: silver
+    severity: error
+    sql: "select count(*) - count(distinct ticket_id) from silver_next.tickets"
+  - name: created_at_present_and_sane
+    stage: typed
+    severity: error
+    sql: "select count(*) from silver_next.tickets where created_at is null or created_at < '2000-01-01' or created_at > now()"
+  - name: resolved_before_created
+    stage: typed
+    severity: warn
+    sql: "select count(*) from silver_next.tickets where resolved_at < created_at"
+    note: "Contradiction, flag only. About 1866 rows in bronze."
+  - name: open_status_with_resolved_at
+    stage: typed
+    severity: warn
+    sql: "select count(*) from silver_next.tickets where status in ('Open','In Progress','Pending Vendor','Escalated') and resolved_at is not null"
+    note: "About 2127 rows in bronze."
+  - name: closed_status_without_resolved_at
+    stage: typed
+    severity: warn
+    sql: "select count(*) from silver_next.tickets where status in ('Resolved','Closed') and resolved_at is null"
+    note: "About 100 rows in bronze."
+  - name: negative_cost
+    stage: typed
+    severity: warn
+    sql: "select count(*) from silver_next.tickets where cost < 0"
+    note: "About 193 rows in bronze, values -1 and -999. Not corrected."
+  - name: sla_hours_suspect_values
+    stage: typed
+    severity: warn
+    sql: "select count(*) from silver_next.tickets where sla_hours in (0, 999) or sla_hours < 0"
+  - name: category_unmapped
+    stage: silver
+    severity: warn
+    sql: "select count(*) from silver_next.tickets where category is null"
+    note: "Includes blanks, sentinels, and about 50 rows where free text sits in the category column."
+  - name: priority_unmapped
+    stage: silver
+    severity: warn
+    sql: "select count(*) from silver_next.tickets where priority is null"
+  - name: status_unmapped
+    stage: silver
+    severity: warn
+    sql: "select count(*) from silver_next.tickets where status is null"
+  - name: category_description_swapped
+    stage: typed
+    severity: warn
+    sql: "select count(*) from bronze.tickets_raw b where ticket_id ~ '^TKT-[0-9]+$' and length(trim(category)) > 25"
+    note: "Detects free text in category. Some rows may be swapped with description."

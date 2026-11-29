@@ -1,0 +1,11 @@
+1. Quarantine scope: I quarantine 30 rows (bad or missing ticket_id, unparseable created_at, test/junk content). Four have a valid-looking ID (TKT-11203, 11208, 11228, 11229). Should they be dropped or kept in a reject table?
+2. resolved_at is earlier than created_at on 1,866 non-quarantined rows (about 35% of rows with both dates). That is too many to be typos. Is one of the two columns unreliable, or are the dates swapped? I flag these and do not fix them.
+3. Status and resolved_at disagree. 2,127 Open/In Progress/Escalated/Pending Vendor tickets have a resolved_at, and 100 Closed/Resolved tickets have none. Which column is the source of truth?
+4. Priority: is 'normal' the same as Medium? What should 'urgent!!!' and 'ASAP' (18 rows) become? I set them to null. They could be Critical or High.
+5. SLA hours: 0 (484 rows), 999 (557) and -1 (9) are treated as sentinels and nulled. Is 0 or 999 ever a real value? About 3,000 other rows are blank, N/A or NULL.
+6. Cost: negative values (-1, -999; 195 rows) and N/A, TBD and error are nulled. Is 0 (295 rows) a real zero cost or a placeholder? Is the cost in USD? Are the cost values plausible given the large resolution_notes variety?
+7. Name normalisation: I merged initial and nickname forms into full names. Are 'R. Martinez' and 'Bob Martinez' both Robert Martinez, and are 'J. Doe' and 'J. Smith' Jane Doe and John Smith? Initials could be ambiguous.
+8. Category mapping: are Sprinkler and Fire Alarm part of Fire Safety, Power part of Electrical, and Water issue part of Plumbing? Should 'Other' stay as its own category? The classifier mapped Janitorial and Housekeeping inconsistently, so I put both under Cleaning.
+9. Epoch timestamps (about 500 created, 231 resolved) are read as UTC. What timezone do the other formats use? Local times are assumed unchanged.
+10. assigned_to is blank on 3,122 rows, including 1,576 active tickets. PestPro Services is assigned to non-pest categories on about 884 of its 1,001 rows. Is there a vendor-to-category rule I should enforce? Until I know, I only warn.
+11. The status, priority, category and building values 'unknown', '???' and 'NULL' are treated as missing. Is that right?

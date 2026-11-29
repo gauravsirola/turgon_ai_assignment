@@ -1,0 +1,135 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Agent run 20261130-first_bronze.tickets_raw</title><style>
+:root { --bg:#fafaf8; --fg:#1c1c1a; --mute:#6b6b66; --card:#fff;
+  --line:#e2e2dc; --code:#f3f3ef; --sql:#1f5fa8; --cls:#7a3fa0;
+  --sub:#1d7a4a; --bad:#b3261e; --gen:#fff1cc; --genline:#d9a62e; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#141413; --fg:#ecece6; --mute:#9a9a92; --card:#1c1c1a;
+    --line:#33332f; --code:#242421; --sql:#7db1ee; --cls:#c39be0;
+    --sub:#6fcf9a; --bad:#f2918b; --gen:#3a2f10; --genline:#b8922f; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg);
+  font:15px/1.5 system-ui, sans-serif; }
+main { max-width:980px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:22px; margin:0 0 4px; }
+h2 { font-size:17px; margin:32px 0 10px; }
+h3 { font-size:14px; margin:20px 0 8px; color:var(--mute); }
+a { color:var(--sql); }
+.sub { color:var(--mute); margin:0 0 16px; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+.chip { background:var(--card); border:1px solid var(--line);
+  border-radius:8px; padding:6px 12px; }
+.chip b { display:block; font-size:18px; }
+.chip span { color:var(--mute); font-size:12px; }
+.step, .say { background:var(--card); border:1px solid var(--line);
+  border-radius:8px; padding:10px 12px; margin:8px 0; }
+.say { color:var(--mute); font-style:italic; }
+.gen { background:var(--gen); border-left:3px solid var(--genline);
+  border-radius:4px; padding:6px 10px; margin:4px 0; }
+body.nohl .gen { background:none; border-left-color:transparent; }
+.think { white-space:pre-wrap; }
+.lbl { font:600 11px ui-monospace, monospace; color:var(--mute);
+  display:block; margin-bottom:2px; text-transform:uppercase; }
+.tok { font-weight:400; color:var(--mute); font-size:12px; margin-left:8px; }
+.bar { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+button { font:inherit; background:var(--card); color:var(--fg);
+  border:1px solid var(--line); border-radius:8px; padding:6px 14px;
+  cursor:pointer; }
+button:hover { border-color:var(--genline); }
+[hidden] { display:none !important; }
+.tool { font:600 12px ui-monospace, monospace; border-radius:4px;
+  padding:2px 8px; border:1px solid currentColor; }
+.t-run_sql { color:var(--sql); } .t-classify { color:var(--cls); }
+.t-submit { color:var(--sub); }
+pre { background:var(--code); border-radius:6px; padding:10px;
+  overflow-x:auto; font:12.5px/1.45 ui-monospace, monospace; margin:8px 0; }
+details { margin-top:6px; }
+summary { cursor:pointer; color:var(--mute); }
+table { border-collapse:collapse; width:100%; font-size:13px; margin:8px 0; }
+th, td { text-align:left; padding:4px 8px; border-bottom:1px solid var(--line);
+  vertical-align:top; }
+th { color:var(--mute); font-weight:600; }
+.scroll { overflow-x:auto; max-height:420px; overflow-y:auto; }
+.no { color:var(--bad); }
+p { margin:6px 0; }
+</style><main><p><a href=../index.html>all runs</a></p><h1>Contract agent run</h1><p class=sub>bronze.tickets_raw · claude-sonnet-5-5 · 20261130-first_bronze.tickets_raw</p><p class=sub>first run, before run history existed; no transcript</p><div class=chips><div class=chip><b>11</b><span>turns (max -)</span></div><div class=chip><b>102 s</b><span>time (max - s)</span></div><div class=chip><b>$0.5373</b><span>cost (max $-)</span></div><div class=chip><b>yes</b><span>proposal submitted</span></div></div><h2>Setup sent to the agent</h2><p>Prompt and tools were not recorded for this run.</p><h2>Steps</h2><div class=bar><button onclick="hl()">Toggle highlight</button></div><p>No transcript was recorded for this run.</p><h2>Output</h2><details open><summary><b>questions.md</b></summary><p>1. Priority &#x27;Normal&#x27; (534 rows) is not mapped, so it becomes NULL. Should it map to Medium? The classifier was only low-confidence on this. Priority is blank in 1080 rows. These stay NULL.</p><p>2. Priority &#x27;urgent!!!&#x27;, &#x27;ASAP&#x27; and &#x27;???&#x27; appear only in junk rows. I left them unmapped (NULL). &#x27;urgent!!!&#x27; would be Critical and &#x27;ASAP&#x27; would be High if they ever appear in real rows.</p><p>3. About 50 rows have free text in category (for example &#x27;need more outlets in conf room 387&#x27;). In some of them the description holds the category (for example description &#x27;Elec&#x27;, or &#x27;Pest&#x27; in rows with category &#x27;bugs in office ...&#x27;). It looks like category and description were swapped. I did not swap them. Category is NULL and description is kept as is. Should I swap these when description is a known category spelling?</p><p>4. Category rollups to confirm: Sprinkler -&gt; Fire Safety, Badge/Access and Access Control -&gt; Security, Housekeeping -&gt; Cleaning, Water issue -&gt; Plumbing, Power -&gt; Electrical, Maintenance/General -&gt; General Maintenance, Misc -&gt; Other, Climate Control -&gt; HVAC, IT Support -&gt; IT/Network. Is this the target taxonomy? Do you want Pest Control and Cleaning kept as separate categories?</p><p>5. Four rows have valid-looking ids (TKT-11203, 11208, 11228, 11229) but test content (&#x27;IGNORE THIS ROW&#x27;, &#x27;asdfasdfasdf&#x27;, &#x27;duplicate entry please delete&#x27;). I quarantined them by content. Confirm that is right. There are 23 more quarantined rows with bad ids: blank, N/A, NULL, or bare numbers such as 15, 20, 90 and 97. No valid ticket_id is duplicated.</p><p>6. Date formats: I assumed slash and dash dates are MM/DD/YYYY. The first field is never above 12 and the second is above 12 in many rows. Epoch-second values (about 500 created, 231 resolved) are read as UTC. Confirm the timezone. Date-only values get 00:00:00. Other values have no timezone, so I treated them as one local time.</p><p>7. Contradictions are flagged and not fixed. 1866 rows have resolved_at before created_at. 2127 rows have status Open, In Progress, Pending Vendor or Escalated but still have resolved_at. 100 rows are Resolved or Closed with no resolved_at. Many resolution_notes say &#x27;Resolved...&#x27; on open tickets. Which field should be trusted?</p><p>8. cost: 193 rows are negative (-1 in 192 rows, -999 in 3 rows). They are kept and flagged. Are -1 and -999 sentinels that should become NULL, or refunds and credits? &#x27;N/A&#x27;, &#x27;TBD&#x27;, &#x27;error&#x27; and NULL become NULL. The &#x27;$&#x27; prefix is stripped. Currency is assumed to be the same throughout.</p><p>9. sla_hours: 999 (557 rows), 0 (484 rows) and -1 (9 rows) look like sentinels. They are kept as is and flagged. Should they become NULL? &#x27;N/A&#x27; and NULL become NULL.</p><p>10. submitted_by has many spellings of the same person (J. Smith, John Smith, john smith). I did not merge them because it is not safe to guess identity. Do you want a person crosswalk? The values test, admin and system become NULL. Say if you want them kept.</p><p>11. Some description values are cut off at about 60 characters, and some category values are cut off too. Is that a source issue? The text is kept as is.</p><p>12. The resolved_at values &#x27;never&#x27; and &#x27;pending&#x27; parse to NULL, because ops.ts returns NULL for them. ops.nul does not list them as sentinels. Confirm.</p><p>13. The crosswalk table silver_next.crosswalk does not exist yet. I could not query it, so the human has to create it and load the CSV before running the typed SQL.</p></details><details open><summary><b>tickets_typed.sql</b></summary><pre>upper(trim(b.ticket_id)) AS ticket_id
+ops.ts(ops.nul(b.created_at)) AS created_at
+ops.ts(ops.nul(b.resolved_at)) AS resolved_at
+(select c.value from silver_next.crosswalk c where c.field=&#x27;category&#x27; and c.raw_value=lower(trim(b.category))) AS category
+(select c.value from silver_next.crosswalk c where c.field=&#x27;priority&#x27; and c.raw_value=lower(trim(b.priority))) AS priority
+(select c.value from silver_next.crosswalk c where c.field=&#x27;status&#x27; and c.raw_value=lower(trim(b.status))) AS status
+case when lower(trim(b.building)) = &#x27;test building&#x27; then null else ops.nul(b.building) end AS building
+ops.nul(b.description) AS description
+case when lower(trim(b.submitted_by)) in (&#x27;test&#x27;,&#x27;admin&#x27;,&#x27;system&#x27;) then null else ops.nul(b.submitted_by) end AS submitted_by
+ops.nul(b.assigned_to) AS assigned_to
+ops.nul(b.resolution_notes) AS resolution_notes
+case when ops.nul(replace(b.cost,&#x27;$&#x27;,&#x27;&#x27;)) ~ &#x27;^-?[0-9]+(\.[0-9]+)?$&#x27; then ops.nul(replace(b.cost,&#x27;$&#x27;,&#x27;&#x27;))::numeric(12,2) end AS cost
+case when ops.nul(b.sla_hours) ~ &#x27;^-?[0-9]+$&#x27; then ops.nul(b.sla_hours)::int end AS sla_hours
+b._source_file AS _source_file
+b._row_no AS _row_no
+b._ingested_at AS _ingested_at
+b._row_hash AS _row_hash</pre></details><details open><summary><b>contract.yaml</b></summary><pre>table: silver_next.tickets
+source: bronze.tickets_raw
+key: [ticket_id]
+quarantine:
+  - reason: invalid_ticket_id
+    where: &quot;upper(trim(b.ticket_id)) !~ &#x27;^TKT-[0-9]+$&#x27;&quot;
+    note: &quot;23 rows: blank, N/A, NULL, or bare numbers (15, 20, 90, 97). All are junk rows.&quot;
+  - reason: test_or_junk_row
+    where: &quot;lower(trim(b.description)) in (&#x27;ignore this row&#x27;,&#x27;duplicate entry please delete&#x27;,&#x27;asdfasdfasdf&#x27;,&#x27;test&#x27;) or lower(trim(b.category)) in (&#x27;test&#x27;,&#x27;asdf&#x27;,&#x27;delete me&#x27;)&quot;
+    note: &quot;4 rows with valid-looking ids (TKT-11203, 11208, 11228, 11229) but test/junk content. Rule is content-based; review the list.&quot;
+allowed_values:
+  category: [Electrical, HVAC, Plumbing, Fire Safety, Security, Elevator, IT/Network, Pest Control, Cleaning, General Maintenance, Other]
+  priority: [Low, Medium, High, Critical]
+  status: [Open, In Progress, Pending Vendor, Escalated, Resolved, Closed]
+checks:
+  - name: ticket_id_unique
+    stage: silver
+    severity: error
+    sql: &quot;select count(*) - count(distinct ticket_id) from silver_next.tickets&quot;
+  - name: created_at_present_and_sane
+    stage: typed
+    severity: error
+    sql: &quot;select count(*) from silver_next.tickets where created_at is null or created_at &lt; &#x27;2000-01-01&#x27; or created_at &gt; now()&quot;
+  - name: resolved_before_created
+    stage: typed
+    severity: warn
+    sql: &quot;select count(*) from silver_next.tickets where resolved_at &lt; created_at&quot;
+    note: &quot;Contradiction, flag only. About 1866 rows in bronze.&quot;
+  - name: open_status_with_resolved_at
+    stage: typed
+    severity: warn
+    sql: &quot;select count(*) from silver_next.tickets where status in (&#x27;Open&#x27;,&#x27;In Progress&#x27;,&#x27;Pending Vendor&#x27;,&#x27;Escalated&#x27;) and resolved_at is not null&quot;
+    note: &quot;About 2127 rows in bronze.&quot;
+  - name: closed_status_without_resolved_at
+    stage: typed
+    severity: warn
+    sql: &quot;select count(*) from silver_next.tickets where status in (&#x27;Resolved&#x27;,&#x27;Closed&#x27;) and resolved_at is null&quot;
+    note: &quot;About 100 rows in bronze.&quot;
+  - name: negative_cost
+    stage: typed
+    severity: warn
+    sql: &quot;select count(*) from silver_next.tickets where cost &lt; 0&quot;
+    note: &quot;About 193 rows in bronze, values -1 and -999. Not corrected.&quot;
+  - name: sla_hours_suspect_values
+    stage: typed
+    severity: warn
+    sql: &quot;select count(*) from silver_next.tickets where sla_hours in (0, 999) or sla_hours &lt; 0&quot;
+  - name: category_unmapped
+    stage: silver
+    severity: warn
+    sql: &quot;select count(*) from silver_next.tickets where category is null&quot;
+    note: &quot;Includes blanks, sentinels, and about 50 rows where free text sits in the category column.&quot;
+  - name: priority_unmapped
+    stage: silver
+    severity: warn
+    sql: &quot;select count(*) from silver_next.tickets where priority is null&quot;
+  - name: status_unmapped
+    stage: silver
+    severity: warn
+    sql: &quot;select count(*) from silver_next.tickets where status is null&quot;
+  - name: category_description_swapped
+    stage: typed
+    severity: warn
+    sql: &quot;select count(*) from bronze.tickets_raw b where ticket_id ~ &#x27;^TKT-[0-9]+$&#x27; and length(trim(category)) &gt; 25&quot;
+    note: &quot;Detects free text in category. Some rows may be swapped with description.&quot;
+</pre></details><details open><summary><b>crosswalk.csv</b></summary><div class=scroll><table><tr><th>field</th><th>raw_value</th><th>value</th><th>why</th></tr><tr><td>category</td><td>exterminator</td><td>Pest Control</td><td>pest control trade</td></tr><tr><td>category</td><td>pest</td><td>Pest Control</td><td>short form</td></tr><tr><td>category</td><td>pest control</td><td>Pest Control</td><td>case variant</td></tr><tr><td>category</td><td>fire safety</td><td>Fire Safety</td><td>case variant</td></tr><tr><td>category</td><td>fire/safety</td><td>Fire Safety</td><td>punctuation variant</td></tr><tr><td>category</td><td>fire alarm</td><td>Fire Safety</td><td>fire alarm system</td></tr><tr><td>category</td><td>sprinkler</td><td>Fire Safety</td><td>fire suppression; medium confidence (see questions)</td></tr><tr><td>category</td><td>plumbing</td><td>Plumbing</td><td>case variant</td></tr><tr><td>category</td><td>plumbing issue</td><td>Plumbing</td><td>suffix variant</td></tr><tr><td>category</td><td>water/plumbing</td><td>Plumbing</td><td>contains plumbing</td></tr><tr><td>category</td><td>water issue</td><td>Plumbing</td><td>water issues treated as plumbing; medium confidence</td></tr><tr><td>category</td><td>security</td><td>Security</td><td>case variant</td></tr><tr><td>category</td><td>security systems</td><td>Security</td><td>suffix variant</td></tr><tr><td>category</td><td>access control</td><td>Security</td><td>access control is security</td></tr><tr><td>category</td><td>badge/access</td><td>Security</td><td>badge access; medium confidence (see questions)</td></tr><tr><td>category</td><td>housekeeping</td><td>Cleaning</td><td>housekeeping is cleaning; medium confidence</td></tr><tr><td>category</td><td>janitorial</td><td>Cleaning</td><td>janitorial is cleaning</td></tr><tr><td>category</td><td>cleaning</td><td>Cleaning</td><td>case variant</td></tr><tr><td>category</td><td>general maintenance</td><td>General Maintenance</td><td>case variant</td></tr><tr><td>category</td><td>maintenance</td><td>General Maintenance</td><td>short form; medium confidence</td></tr><tr><td>category</td><td>general</td><td>General Maintenance</td><td>short form; medium confidence</td></tr><tr><td>category</td><td>misc</td><td>Other</td><td>miscellaneous</td></tr><tr><td>category</td><td>other</td><td>Other</td><td>exact</td></tr><tr><td>category</td><td>elevator</td><td>Elevator</td><td>case variant</td></tr><tr><td>category</td><td>elevator/escalator</td><td>Elevator</td><td>includes elevator</td></tr><tr><td>category</td><td>lift</td><td>Elevator</td><td>British term for elevator</td></tr><tr><td>category</td><td>vertical transport</td><td>Elevator</td><td>vertical transport means elevators</td></tr><tr><td>category</td><td>electrical</td><td>Electrical</td><td>case variant</td></tr><tr><td>category</td><td>electrical systems</td><td>Electrical</td><td>suffix variant</td></tr><tr><td>category</td><td>elec</td><td>Electrical</td><td>abbreviation</td></tr><tr><td>category</td><td>power</td><td>Electrical</td><td>power issues; medium confidence</td></tr><tr><td>category</td><td>power issue</td><td>Electrical</td><td>power issues; medium confidence</td></tr><tr><td>category</td><td>it/network</td><td>IT/Network</td><td>exact</td></tr><tr><td>category</td><td>it</td><td>IT/Network</td><td>abbreviation</td></tr><tr><td>category</td><td>it support</td><td>IT/Network</td><td>IT support; medium confidence</td></tr><tr><td>category</td><td>network</td><td>IT/Network</td><td>case variant</td></tr><tr><td>category</td><td>connectivity</td><td>IT/Network</td><td>network connectivity</td></tr><tr><td>category</td><td>wifi</td><td>IT/Network</td><td>network connectivity</td></tr><tr><td>category</td><td>hvac</td><td>HVAC</td><td>case variant</td></tr><tr><td>category</td><td>hvac system</td><td>HVAC</td><td>suffix variant</td></tr><tr><td>category</td><td>ac</td><td>HVAC</td><td>abbreviation for air conditioning</td></tr><tr><td>category</td><td>a/c</td><td>HVAC</td><td>abbreviation for air conditioning</td></tr><tr><td>category</td><td>air conditioning</td><td>HVAC</td><td>part of HVAC</td></tr><tr><td>category</td><td>heating/cooling</td><td>HVAC</td><td>describes HVAC</td></tr><tr><td>category</td><td>heating cooling</td><td>HVAC</td><td>describes HVAC</td></tr><tr><td>category</td><td>climate control</td><td>HVAC</td><td>synonym; medium confidence</td></tr><tr><td>priority</td><td>low</td><td>Low</td><td>case variant</td></tr><tr><td>priority</td><td>lo</td><td>Low</td><td>abbreviation</td></tr><tr><td>priority</td><td>medium</td><td>Medium</td><td>case variant</td></tr><tr><td>priority</td><td>med</td><td>Medium</td><td>abbreviation</td></tr><tr><td>priority</td><td>high</td><td>High</td><td>case variant</td></tr><tr><td>priority</td><td>hi</td><td>High</td><td>abbreviation</td></tr><tr><td>priority</td><td>critical</td><td>Critical</td><td>case variant</td></tr><tr><td>priority</td><td>crit</td><td>Critical</td><td>abbreviation</td></tr><tr><td>status</td><td>open</td><td>Open</td><td>case variant</td></tr><tr><td>status</td><td>in progress</td><td>In Progress</td><td>case variant</td></tr><tr><td>status</td><td>pending vendor</td><td>Pending Vendor</td><td>case variant</td></tr><tr><td>status</td><td>escalated</td><td>Escalated</td><td>case variant</td></tr><tr><td>status</td><td>resolved</td><td>Resolved</td><td>case variant</td></tr><tr><td>status</td><td>closed</td><td>Closed</td><td>case variant</td></tr></table></div></details></main><script>function tog(i){var e=document.getElementById(i);e.hidden=!e.hidden}function hl(){document.body.classList.toggle('nohl')}</script></html>

@@ -1,0 +1,48 @@
+key: [ticket_id]
+quarantine:
+  - reason: ticket_id missing or not of form TKT-<digits> (blank, N/A, NULL, bare numbers)
+    where: "b.ticket_id !~ '^TKT-[0-9]+$'"
+  - reason: created_at missing or unparseable (blank, asap, TBD, not a date, 00/00/0000); no creation time means not a usable ticket
+    where: "b.created_at !~ '^([0-9]{4}-|[0-9][0-9]/|[0-9][0-9]-|[0-9]{10}$)' or b.created_at ~ '^00/'"
+  - reason: test/junk row (category asdf/test/delete me, submitted_by test/admin/system, description IGNORE THIS ROW / duplicate entry please delete / asdfasdfasdf)
+    where: "lower(b.category) in ('asdf','test','delete me') or b.submitted_by in ('test','admin','system') or b.description ~* '^(ignore this row|duplicate entry please delete|asdfasdfasdf)$'"
+columns:
+  ticket_id: {type: text, format: '^TKT-[0-9]+$', unique: true, not_null: true}
+  created_at: {type: timestamp, not_null: true, note: "formats ISO, ISO with T, MM/DD/YYYY [hh:mm AM/PM], MM-DD-YYYY hh:mm:ss, DD-Mon-YYYY hh:mm, epoch seconds (UTC); slash/dash dates verified month-first (no first part >12)", check: "created_at <= now()"}
+  resolved_at: {type: timestamp, nullable: true, note: "placeholders ???, never, pending, 00/00/0000 -> null"}
+  category: {allowed: [Plumbing, Electrical, HVAC, Elevator, Security, IT/Network, Fire Safety, Pest Control, Cleaning, General Maintenance, Other], nullable: true}
+  priority: {allowed: [Low, Medium, High, Critical], nullable: true}
+  status: {allowed: [Open, In Progress, Pending Vendor, Escalated, Resolved, Closed], nullable: true}
+  building: {allowed: [Annex East, Annex West, Building 3, Building 7, Cafeteria Block, Data Center 1, HQ Floor 1, HQ Floor 2, HQ Floor 3, Main Office, Parking Garage, Remote Site Alpha, Remote Site Beta, Tower A, Tower B, Warehouse North, Warehouse South], nullable: true}
+  description: {type: text, nullable: true}
+  submitted_by: {type: text, nullable: true, note: "normalised to full name via crosswalk"}
+  assigned_to: {allowed: [maintenance team, vendor tech, ABC Mechanical, overnight crew, PestPro Services, Joe (in-house), CityWide Electric], nullable: true}
+  resolution_notes: {type: text, nullable: true}
+  cost: {type: "numeric(12,2)", nullable: true, check: "cost >= 0", note: "$ stripped; N/A, TBD, error, NULL, negatives (-1, -999) -> null"}
+  sla_hours: {allowed: [4, 8, 24, 48, 72], nullable: true, note: "0, 999, -1, N/A, NULL -> null (sentinels)"}
+cross_column:
+  - name: resolved_before_created
+    columns: [created_at, resolved_at]
+    severity: error
+    sql: "select count(*) from silver_next.tickets where resolved_at < created_at"
+    observed: 1866 of non-quarantined rows (flag only, do not fix)
+  - name: final_status_without_resolved_at
+    columns: [status, resolved_at]
+    severity: warn
+    sql: "select count(*) from silver_next.tickets where status in ('Resolved','Closed') and resolved_at is null"
+    observed: 100
+  - name: active_status_with_resolved_at
+    columns: [status, resolved_at]
+    severity: warn
+    sql: "select count(*) from silver_next.tickets where status in ('Open','In Progress','Escalated','Pending Vendor') and resolved_at is not null"
+    observed: 2127
+  - name: ticket_id_unique
+    columns: [ticket_id]
+    severity: error
+    sql: "select count(*) - count(distinct ticket_id) from silver_next.tickets"
+    observed: 0
+  - name: vendor_matches_category
+    columns: [assigned_to, category]
+    severity: warn
+    sql: "select count(*) from silver_next.tickets where assigned_to = 'PestPro Services' and category <> 'Pest Control'"
+    observed: ~884 raw of 1001 PestPro rows; assignment looks unrelated to category

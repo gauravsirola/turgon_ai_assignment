@@ -1,0 +1,824 @@
+{
+ "category|Exterminator": {
+  "raw_value": "Exterminator",
+  "value": "Pest Control",
+  "why": "Exterminator is a pest control trade",
+  "confidence": "high"
+ },
+ "category|Pest": {
+  "raw_value": "Pest",
+  "value": "Pest Control",
+  "why": "Short form of pest control",
+  "confidence": "high"
+ },
+ "category|pest control": {
+  "raw_value": "pest control",
+  "value": "Pest Control",
+  "why": "Case variant",
+  "confidence": "high"
+ },
+ "category|Pest Control": {
+  "raw_value": "Pest Control",
+  "value": "Pest Control",
+  "why": "Exact match",
+  "confidence": "high"
+ },
+ "category|Fire Safety": {
+  "raw_value": "Fire Safety",
+  "value": "Fire Safety",
+  "why": "Exact match",
+  "confidence": "high"
+ },
+ "category|Sprinkler": {
+  "raw_value": "Sprinkler",
+  "value": "Fire Safety",
+  "why": "Sprinklers are fire suppression systems",
+  "confidence": "medium"
+ },
+ "category|fire safety": {
+  "raw_value": "fire safety",
+  "value": "Fire Safety",
+  "why": "Case variant",
+  "confidence": "high"
+ },
+ "category|Plumbing Issue": {
+  "raw_value": "Plumbing Issue",
+  "value": "Plumbing",
+  "why": "Plumbing with suffix",
+  "confidence": "high"
+ },
+ "category|SECURITY": {
+  "raw_value": "SECURITY",
+  "value": "Security",
+  "why": "Case variant",
+  "confidence": "high"
+ },
+ "category|Fire/Safety": {
+  "raw_value": "Fire/Safety",
+  "value": "Fire Safety",
+  "why": "Punctuation variant",
+  "confidence": "high"
+ },
+ "category|PLUMBING": {
+  "raw_value": "PLUMBING",
+  "value": "Plumbing",
+  "why": "Case variant",
+  "confidence": "high"
+ },
+ "category|Housekeeping": {
+  "raw_value": "Housekeeping",
+  "value": "Cleaning",
+  "why": "Housekeeping means cleaning services",
+  "confidence": "medium"
+ },
+ "category|Fire Alarm": {
+  "raw_value": "Fire Alarm",
+  "value": "Fire Safety",
+  "why": "Fire alarms are fire safety systems",
+  "confidence": "high"
+ },
+ "category|security": {
+  "raw_value": "security",
+  "value": "Security",
+  "why": "Case variant",
+  "confidence": "high"
+ },
+ "category|Misc": {
+  "raw_value": "Misc",
+  "value": "Other",
+  "why": "Misc means miscellaneous",
+  "confidence": "medium"
+ },
+ "category|Access Control": {
+  "raw_value": "Access Control",
+  "value": "Security",
+  "why": "Access control is a security system",
+  "confidence": "high"
+ },
+ "category|Badge/Access": {
+  "raw_value": "Badge/Access",
+  "value": "Security",
+  "why": "Badge access is security related",
+  "confidence": "medium"
+ },
+ "category|Maintenance": {
+  "raw_value": "Maintenance",
+  "value": "General Maintenance",
+  "why": "Shortened form of general maintenance",
+  "confidence": "medium"
+ },
+ "category|water issue": {
+  "raw_value": "water issue",
+  "value": "Plumbing",
+  "why": "Water issues typically plumbing",
+  "confidence": "medium"
+ },
+ "category|Water/Plumbing": {
+  "raw_value": "Water/Plumbing",
+  "value": "Plumbing",
+  "why": "Contains plumbing",
+  "confidence": "high"
+ },
+ "category|janitorial": {
+  "raw_value": "janitorial",
+  "value": "Cleaning",
+  "why": "Janitorial is cleaning work",
+  "confidence": "high"
+ },
+ "category|general maintenance": {
+  "raw_value": "general maintenance",
+  "value": "General Maintenance",
+  "why": "Case variant",
+  "confidence": "high"
+ },
+ "category|General Maintenance": {
+  "raw_value": "General Maintenance",
+  "value": "General Maintenance",
+  "why": "Exact match",
+  "confidence": "high"
+ },
+ "category|ELEVATOR": {
+  "raw_value": "ELEVATOR",
+  "value": "Elevator",
+  "why": "Case variant",
+  "confidence": "high"
+ },
+ "category|cleaning": {
+  "raw_value": "cleaning",
+  "value": "Cleaning",
+  "why": "Case variant",
+  "confidence": "high"
+ },
+ "category|CLEANING": {
+  "raw_value": "CLEANING",
+  "value": "Cleaning",
+  "why": "Case variant",
+  "confidence": "high"
+ },
+ "category|Other": {
+  "raw_value": "Other",
+  "value": "Other",
+  "why": "Exact match",
+  "confidence": "high"
+ },
+ "category|Plumbing": {
+  "raw_value": "Plumbing",
+  "value": "Plumbing",
+  "why": "Exact match",
+  "confidence": "high"
+ },
+ "category|Vertical Transport": {
+  "raw_value": "Vertical Transport",
+  "value": "Elevator",
+  "why": "Vertical transport means elevators",
+  "confidence": "medium"
+ },
+ "category|Janitorial": {
+  "raw_value": "Janitorial",
+  "value": "Cleaning",
+  "why": "Janitorial is cleaning work",
+  "confidence": "high"
+ },
+ "category|electrical": {
+  "raw_value": "electrical",
+  "value": "Electrical",
+  "why": "Case variant",
+  "confidence": "high"
+ },
+ "category|Lift": {
+  "raw_value": "Lift",
+  "value": "Elevator",
+  "why": "Lift is a British term for elevator",
+  "confidence": "high"
+ },
+ "category|elevator/escalator": {
+  "raw_value": "elevator/escalator",
+  "value": "Elevator",
+  "why": "Includes elevator",
+  "confidence": "medium"
+ },
+ "category|Security": {
+  "raw_value": "Security",
+  "value": "Security",
+  "why": "Exact match",
+  "confidence": "high"
+ },
+ "category|plumbing": {
+  "raw_value": "plumbing",
+  "value": "Plumbing",
+  "why": "Case variant",
+  "confidence": "high"
+ },
+ "category|Security Systems": {
+  "raw_value": "Security Systems",
+  "value": "Security",
+  "why": "Security with suffix",
+  "confidence": "high"
+ },
+ "category|Electrical Systems": {
+  "raw_value": "Electrical Systems",
+  "value": "Electrical",
+  "why": "Electrical with suffix",
+  "confidence": "high"
+ },
+ "category|IT/Network": {
+  "raw_value": "IT/Network",
+  "value": "IT/Network",
+  "why": "Exact match",
+  "confidence": "high"
+ },
+ "category|Connectivity": {
+  "raw_value": "Connectivity",
+  "value": "IT/Network",
+  "why": "Connectivity refers to networking",
+  "confidence": "medium"
+ },
+ "category|Network": {
+  "raw_value": "Network",
+  "value": "IT/Network",
+  "why": "Network part of IT/Network",
+  "confidence": "high"
+ },
+ "category|Elevator": {
+  "raw_value": "Elevator",
+  "value": "Elevator",
+  "why": "Exact match",
+  "confidence": "high"
+ },
+ "category|General": {
+  "raw_value": "General",
+  "value": "General Maintenance",
+  "why": "Short form of general maintenance",
+  "confidence": "medium"
+ },
+ "category|elevator": {
+  "raw_value": "elevator",
+  "value": "Elevator",
+  "why": "Case variant",
+  "confidence": "high"
+ },
+ "category|Cleaning": {
+  "raw_value": "Cleaning",
+  "value": "Cleaning",
+  "why": "Exact match",
+  "confidence": "high"
+ },
+ "category|IT": {
+  "raw_value": "IT",
+  "value": "IT/Network",
+  "why": "IT part of IT/Network",
+  "confidence": "high"
+ },
+ "category|network": {
+  "raw_value": "network",
+  "value": "IT/Network",
+  "why": "Case variant of network",
+  "confidence": "high"
+ },
+ "category|Power": {
+  "raw_value": "Power",
+  "value": "Electrical",
+  "why": "Power issues are electrical",
+  "confidence": "medium"
+ },
+ "category|power issue": {
+  "raw_value": "power issue",
+  "value": "Electrical",
+  "why": "Power issue is electrical",
+  "confidence": "medium"
+ },
+ "category|Elec": {
+  "raw_value": "Elec",
+  "value": "Electrical",
+  "why": "Abbreviation of electrical",
+  "confidence": "high"
+ },
+ "category|WiFi": {
+  "raw_value": "WiFi",
+  "value": "IT/Network",
+  "why": "WiFi is network connectivity",
+  "confidence": "high"
+ },
+ "category|ELECTRICAL": {
+  "raw_value": "ELECTRICAL",
+  "value": "Electrical",
+  "why": "Case variant of Electrical",
+  "confidence": "high"
+ },
+ "category|IT Support": {
+  "raw_value": "IT Support",
+  "value": "IT/Network",
+  "why": "IT support maps to IT/Network trade",
+  "confidence": "medium"
+ },
+ "category|Climate Control": {
+  "raw_value": "Climate Control",
+  "value": "HVAC",
+  "why": "Climate control is HVAC synonym",
+  "confidence": "medium"
+ },
+ "category|Electrical": {
+  "raw_value": "Electrical",
+  "value": "Electrical",
+  "why": "Exact target match",
+  "confidence": "high"
+ },
+ "category|air conditioning": {
+  "raw_value": "air conditioning",
+  "value": "HVAC",
+  "why": "Air conditioning is part of HVAC",
+  "confidence": "high"
+ },
+ "category|hvac": {
+  "raw_value": "hvac",
+  "value": "HVAC",
+  "why": "Lowercase HVAC",
+  "confidence": "high"
+ },
+ "category|Heating/Cooling": {
+  "raw_value": "Heating/Cooling",
+  "value": "HVAC",
+  "why": "Heating and cooling describes HVAC",
+  "confidence": "high"
+ },
+ "category|AC": {
+  "raw_value": "AC",
+  "value": "HVAC",
+  "why": "AC abbreviation for air conditioning",
+  "confidence": "high"
+ },
+ "category|HVAC System": {
+  "raw_value": "HVAC System",
+  "value": "HVAC",
+  "why": "HVAC with extra word",
+  "confidence": "high"
+ },
+ "category|A/C": {
+  "raw_value": "A/C",
+  "value": "HVAC",
+  "why": "A/C abbreviation for air conditioning",
+  "confidence": "high"
+ },
+ "category|heating cooling": {
+  "raw_value": "heating cooling",
+  "value": "HVAC",
+  "why": "Heating cooling without slash",
+  "confidence": "high"
+ },
+ "category|HVAC": {
+  "raw_value": "HVAC",
+  "value": "HVAC",
+  "why": "Exact target match",
+  "confidence": "high"
+ },
+ "category|unknown": {
+  "raw_value": "unknown",
+  "value": "unknown",
+  "why": "Literal unknown placeholder",
+  "confidence": "high"
+ },
+ "category|": {
+  "raw_value": "",
+  "value": "NULL",
+  "why": "Empty string means missing value",
+  "confidence": "medium"
+ },
+ "category|NULL": {
+  "raw_value": "NULL",
+  "value": "NULL",
+  "why": "Literal NULL target",
+  "confidence": "high"
+ },
+ "category|???": {
+  "raw_value": "???",
+  "value": "unknown",
+  "why": "Placeholder with no category meaning",
+  "confidence": "high"
+ },
+ "category|DELETE ME": {
+  "raw_value": "DELETE ME",
+  "value": "unknown",
+  "why": "Junk instruction text, not a category",
+  "confidence": "high"
+ },
+ "category|asdf": {
+  "raw_value": "asdf",
+  "value": "unknown",
+  "why": "Keyboard mash junk",
+  "confidence": "high"
+ },
+ "category|test": {
+  "raw_value": "test",
+  "value": "unknown",
+  "why": "Test text",
+  "confidence": "high"
+ },
+ "priority|": {
+  "raw_value": "",
+  "value": "NULL",
+  "why": "Empty string means no priority given",
+  "confidence": "high"
+ },
+ "priority|hi": {
+  "raw_value": "hi",
+  "value": "High",
+  "why": "Common abbreviation of high",
+  "confidence": "high"
+ },
+ "priority|high": {
+  "raw_value": "high",
+  "value": "High",
+  "why": "Lowercase variant of High",
+  "confidence": "high"
+ },
+ "priority|critical": {
+  "raw_value": "critical",
+  "value": "Critical",
+  "why": "Lowercase variant of Critical",
+  "confidence": "high"
+ },
+ "priority|CRITICAL": {
+  "raw_value": "CRITICAL",
+  "value": "Critical",
+  "why": "Uppercase variant of Critical",
+  "confidence": "high"
+ },
+ "priority|medium": {
+  "raw_value": "medium",
+  "value": "Medium",
+  "why": "Lowercase variant of Medium",
+  "confidence": "high"
+ },
+ "priority|med": {
+  "raw_value": "med",
+  "value": "Medium",
+  "why": "Common abbreviation of medium",
+  "confidence": "high"
+ },
+ "priority|Medium": {
+  "raw_value": "Medium",
+  "value": "Medium",
+  "why": "Exact target match",
+  "confidence": "high"
+ },
+ "priority|Critical": {
+  "raw_value": "Critical",
+  "value": "Critical",
+  "why": "Exact target match",
+  "confidence": "high"
+ },
+ "priority|Low": {
+  "raw_value": "Low",
+  "value": "Low",
+  "why": "Exact target match",
+  "confidence": "high"
+ },
+ "priority|LOW": {
+  "raw_value": "LOW",
+  "value": "Low",
+  "why": "Uppercase variant of Low",
+  "confidence": "high"
+ },
+ "priority|High": {
+  "raw_value": "High",
+  "value": "High",
+  "why": "Exact target match",
+  "confidence": "high"
+ },
+ "priority|Normal": {
+  "raw_value": "Normal",
+  "value": "Medium",
+  "why": "Normal usually means default medium priority",
+  "confidence": "low"
+ },
+ "priority|low": {
+  "raw_value": "low",
+  "value": "Low",
+  "why": "Lowercase variant of Low",
+  "confidence": "high"
+ },
+ "priority|lo": {
+  "raw_value": "lo",
+  "value": "Low",
+  "why": "Common abbreviation of low",
+  "confidence": "high"
+ },
+ "priority|crit": {
+  "raw_value": "crit",
+  "value": "Critical",
+  "why": "Abbreviation of critical",
+  "confidence": "high"
+ },
+ "priority|HIGH": {
+  "raw_value": "HIGH",
+  "value": "High",
+  "why": "Uppercase variant of High",
+  "confidence": "high"
+ },
+ "priority|MED": {
+  "raw_value": "MED",
+  "value": "Medium",
+  "why": "Uppercase abbreviation of medium",
+  "confidence": "high"
+ },
+ "priority|urgent!!!": {
+  "raw_value": "urgent!!!",
+  "value": "Critical",
+  "why": "Urgent with emphasis suggests top priority",
+  "confidence": "low"
+ },
+ "priority|ASAP": {
+  "raw_value": "ASAP",
+  "value": "High",
+  "why": "Implies urgency, but not clearly critical",
+  "confidence": "low"
+ },
+ "priority|???": {
+  "raw_value": "???",
+  "value": "unknown",
+  "why": "Placeholder punctuation, no priority meaning",
+  "confidence": "high"
+ },
+ "priority|null": {
+  "raw_value": "null",
+  "value": "NULL",
+  "why": "Literal null text matches NULL target",
+  "confidence": "high"
+ },
+ "category|exterminator": {
+  "raw_value": "exterminator",
+  "value": "Pest Control",
+  "why": "Exterminator is a pest control trade",
+  "confidence": "high"
+ },
+ "category|pest": {
+  "raw_value": "pest",
+  "value": "Pest Control",
+  "why": "Short form of pest control",
+  "confidence": "high"
+ },
+ "category|sprinkler": {
+  "raw_value": "sprinkler",
+  "value": "Fire Safety",
+  "why": "Sprinklers are fire suppression systems",
+  "confidence": "medium"
+ },
+ "category|plumbing issue": {
+  "raw_value": "plumbing issue",
+  "value": "Plumbing",
+  "why": "Mentions plumbing directly",
+  "confidence": "high"
+ },
+ "category|fire/safety": {
+  "raw_value": "fire/safety",
+  "value": "Fire Safety",
+  "why": "Obvious variant of Fire Safety",
+  "confidence": "high"
+ },
+ "category|housekeeping": {
+  "raw_value": "housekeeping",
+  "value": "Janitorial",
+  "why": "Housekeeping is cleaning service",
+  "confidence": "medium"
+ },
+ "category|fire alarm": {
+  "raw_value": "fire alarm",
+  "value": "Fire Safety",
+  "why": "Fire alarms are fire safety systems",
+  "confidence": "high"
+ },
+ "category|misc": {
+  "raw_value": "misc",
+  "value": "Other",
+  "why": "Misc means miscellaneous",
+  "confidence": "high"
+ },
+ "category|access control": {
+  "raw_value": "access control",
+  "value": "Security",
+  "why": "Access control is a security function",
+  "confidence": "high"
+ },
+ "category|badge/access": {
+  "raw_value": "badge/access",
+  "value": "Security",
+  "why": "Badge access is a security system",
+  "confidence": "medium"
+ },
+ "category|maintenance": {
+  "raw_value": "maintenance",
+  "value": "General Maintenance",
+  "why": "Maintenance maps to General Maintenance",
+  "confidence": "high"
+ },
+ "category|water/plumbing": {
+  "raw_value": "water/plumbing",
+  "value": "Plumbing",
+  "why": "Water/plumbing refers to plumbing",
+  "confidence": "high"
+ },
+ "category|other": {
+  "raw_value": "other",
+  "value": "Other",
+  "why": "Exact match to Other",
+  "confidence": "high"
+ },
+ "category|vertical transport": {
+  "raw_value": "vertical transport",
+  "value": "Elevator",
+  "why": "Vertical transport means elevators",
+  "confidence": "high"
+ },
+ "category|lift": {
+  "raw_value": "lift",
+  "value": "Elevator",
+  "why": "Lift is a synonym for elevator",
+  "confidence": "high"
+ },
+ "category|security systems": {
+  "raw_value": "security systems",
+  "value": "Security",
+  "why": "Mentions security directly",
+  "confidence": "high"
+ },
+ "category|electrical systems": {
+  "raw_value": "electrical systems",
+  "value": "Electrical",
+  "why": "Mentions electrical directly",
+  "confidence": "high"
+ },
+ "category|connectivity": {
+  "raw_value": "connectivity",
+  "value": "IT/Network",
+  "why": "Connectivity implies network issues",
+  "confidence": "medium"
+ },
+ "category|it/network": {
+  "raw_value": "it/network",
+  "value": "IT/Network",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "category|general": {
+  "raw_value": "general",
+  "value": "General Maintenance",
+  "why": "General likely means general maintenance",
+  "confidence": "medium"
+ },
+ "category|it": {
+  "raw_value": "it",
+  "value": "IT/Network",
+  "why": "IT abbreviation for information technology",
+  "confidence": "high"
+ },
+ "category|power": {
+  "raw_value": "power",
+  "value": "Electrical",
+  "why": "Power refers to electrical supply",
+  "confidence": "medium"
+ },
+ "category|elec": {
+  "raw_value": "elec",
+  "value": "Electrical",
+  "why": "Abbreviation of electrical",
+  "confidence": "high"
+ },
+ "category|wifi": {
+  "raw_value": "wifi",
+  "value": "IT/Network",
+  "why": "Wifi is network service",
+  "confidence": "high"
+ },
+ "category|it support": {
+  "raw_value": "it support",
+  "value": "IT/Network",
+  "why": "IT support maps to IT/Network",
+  "confidence": "high"
+ },
+ "category|climate control": {
+  "raw_value": "climate control",
+  "value": "HVAC",
+  "why": "Climate control is HVAC function",
+  "confidence": "high"
+ },
+ "category|heating/cooling": {
+  "raw_value": "heating/cooling",
+  "value": "HVAC",
+  "why": "Heating and cooling is HVAC",
+  "confidence": "high"
+ },
+ "category|ac": {
+  "raw_value": "ac",
+  "value": "HVAC",
+  "why": "AC means air conditioning",
+  "confidence": "high"
+ },
+ "category|a/c": {
+  "raw_value": "a/c",
+  "value": "HVAC",
+  "why": "A/C means air conditioning",
+  "confidence": "high"
+ },
+ "category|hvac system": {
+  "raw_value": "hvac system",
+  "value": "HVAC",
+  "why": "Mentions HVAC directly",
+  "confidence": "high"
+ },
+ "category|delete me": {
+  "raw_value": "delete me",
+  "value": "unknown",
+  "why": "Junk instruction-like text, not a category",
+  "confidence": "high"
+ },
+ "category|null": {
+  "raw_value": "null",
+  "value": "NULL",
+  "why": "Literal null string maps to NULL",
+  "confidence": "high"
+ },
+ "priority|normal": {
+  "raw_value": "normal",
+  "value": "Medium",
+  "why": "'normal' is a common synonym for medium/standard priority",
+  "confidence": "medium"
+ },
+ "priority|asap": {
+  "raw_value": "asap",
+  "value": "High",
+  "why": "'asap' signals urgency; not clearly critical",
+  "confidence": "low"
+ },
+ "category|cold": {
+  "raw_value": "cold",
+  "value": "HVAC",
+  "why": "Complaint of cold suggests heating/cooling issue; vague",
+  "confidence": "low"
+ },
+ "category|pipe burst": {
+  "raw_value": "pipe burst",
+  "value": "Plumbing",
+  "why": "Burst pipe is a plumbing problem",
+  "confidence": "high"
+ },
+ "status|Closed": {
+  "raw_value": "Closed",
+  "value": "Closed",
+  "why": "Exact match to target",
+  "confidence": "high"
+ },
+ "status|Escalated": {
+  "raw_value": "Escalated",
+  "value": "Escalated",
+  "why": "Exact match to target",
+  "confidence": "high"
+ },
+ "status|In Progress": {
+  "raw_value": "In Progress",
+  "value": "In Progress",
+  "why": "Exact match to target",
+  "confidence": "high"
+ },
+ "status|Open": {
+  "raw_value": "Open",
+  "value": "Open",
+  "why": "Exact match to target",
+  "confidence": "high"
+ },
+ "status|Pending Vendor": {
+  "raw_value": "Pending Vendor",
+  "value": "Pending Vendor",
+  "why": "Exact match to target",
+  "confidence": "high"
+ },
+ "status|Resolved": {
+  "raw_value": "Resolved",
+  "value": "Resolved",
+  "why": "Exact match to target",
+  "confidence": "high"
+ },
+ "status|NULL": {
+  "raw_value": "NULL",
+  "value": "UNKNOWN",
+  "why": "Null placeholder, no status information",
+  "confidence": "high"
+ },
+ "status|unknown": {
+  "raw_value": "unknown",
+  "value": "unknown",
+  "why": "Literal unknown, no status information",
+  "confidence": "high"
+ },
+ "status|???": {
+  "raw_value": "???",
+  "value": "UNKNOWN",
+  "why": "Placeholder junk, no status information",
+  "confidence": "high"
+ },
+ "status|": {
+  "raw_value": "",
+  "value": "UNKNOWN",
+  "why": "Empty string, no status information",
+  "confidence": "high"
+ }
+}

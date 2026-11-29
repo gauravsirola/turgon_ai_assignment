@@ -1,0 +1,62 @@
+field,raw_value,value,why
+category,plumbing,Plumbing,case variant
+category,plumbing issue,Plumbing,variant of plumbing
+category,water/plumbing,Plumbing,variant of plumbing
+category,water issue,Plumbing,water problem treated as plumbing (medium confidence)
+category,electrical,Electrical,case variant
+category,electrical systems,Electrical,variant of electrical
+category,elec,Electrical,abbreviation
+category,power,Electrical,power supply is electrical (medium confidence)
+category,power issue,Electrical,power supply is electrical (medium confidence)
+category,hvac,HVAC,case variant
+category,hvac system,HVAC,variant of HVAC
+category,climate control,HVAC,synonym
+category,air conditioning,HVAC,synonym
+category,heating/cooling,HVAC,synonym
+category,heating cooling,HVAC,synonym
+category,ac,HVAC,abbreviation
+category,a/c,HVAC,abbreviation
+category,elevator,Elevator,case variant
+category,elevator/escalator,Elevator,variant of elevator
+category,lift,Elevator,synonym
+category,vertical transport,Elevator,synonym
+category,it,IT/Network,abbreviation
+category,it/network,IT/Network,case variant
+category,it support,IT/Network,synonym
+category,network,IT/Network,synonym
+category,wifi,IT/Network,synonym
+category,connectivity,IT/Network,synonym (medium confidence)
+category,security,Security,case variant
+category,security systems,Security,variant of security
+category,access control,Security,synonym
+category,badge/access,Security,synonym (medium confidence)
+category,fire safety,Fire Safety,case variant
+category,fire/safety,Fire Safety,variant of fire safety
+category,fire alarm,Fire Safety,fire safety system
+category,sprinkler,Fire Safety,fire suppression (medium confidence; see questions)
+category,pest control,Pest Control,case variant
+category,pest,Pest Control,short form
+category,exterminator,Pest Control,synonym
+category,cleaning,Cleaning,case variant
+category,janitorial,Cleaning,synonym
+category,housekeeping,Cleaning,synonym (medium confidence)
+category,general maintenance,General Maintenance,case variant
+category,maintenance,General Maintenance,short form
+category,general,General Maintenance,short form (medium confidence)
+category,misc,Other,miscellaneous
+category,other,Other,exact
+priority,critical,Critical,case variant
+priority,crit,Critical,abbreviation
+priority,high,High,case variant
+priority,hi,High,abbreviation
+priority,medium,Medium,case variant
+priority,med,Medium,abbreviation
+priority,normal,Medium,synonym for standard priority (medium confidence; see questions)
+priority,low,Low,case variant
+priority,lo,Low,abbreviation
+status,open,Open,case variant
+status,in progress,In Progress,case variant
+status,pending vendor,Pending Vendor,case variant
+status,escalated,Escalated,case variant
+status,resolved,Resolved,case variant
+status,closed,Closed,case variant
