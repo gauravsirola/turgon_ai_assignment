@@ -163,9 +163,13 @@ def setup(run_dir):
             f"{esc(json.dumps(c['thinking']))}"
             f"</p><div class=bar>"
             "<button onclick=\"tog('p-sys')\">System prompt</button>"
-            "<button onclick=\"tog('p-tools')\">Tool schemas</button></div>"
+            "<button onclick=\"tog('p-tools')\">Tool schemas</button>"
+            "<button onclick=\"tog('p-first')\">First message</button>"
+            "</div>"
             f"<div id=p-sys hidden><pre>{esc(c['system'])}</pre></div>"
-            f"<div id=p-tools hidden>{tools}</div>")
+            f"<div id=p-tools hidden>{tools}</div>"
+            f"<div id=p-first hidden><pre>"
+            f"{esc(c.get('first_message', 'not recorded'))}</pre></div>")
 
 
 def outputs(run_dir):

@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import sys
 import time
 
@@ -90,6 +91,8 @@ TOOLS = [
 ]
 
 table = sys.argv[1]
+if not re.fullmatch(r"\w+\.\w+", table):
+    sys.exit("usage: contract_agent.py schema.table")
 run_dir = f"agents/runs/{time.strftime('%Y%m%d-%H%M%S')}_{table}"
 os.makedirs(run_dir)
 log = []
@@ -99,8 +102,24 @@ spent = 0.0
 tin = tout = cread = cwrite = 0
 THINKING = {"type": "adaptive", "display": "summarized"}
 CACHE = {"type": "ephemeral"}
+
+
+def describe(name):
+    schema, tab = name.split(".")
+    cols = con.execute(
+        "select column_name, data_type from information_schema.columns "
+        "where table_schema = %s and table_name = %s "
+        "order by ordinal_position", [schema, tab]).fetchall()
+    n = con.execute(f"select count(*) from {name}").fetchone()[0]
+    lines = "\n".join(f"- {c} ({t})" for c, t in cols)
+    return (f"Table {name}: {n} rows. Columns, in order. Names starting "
+            f"with _ are lineage columns added at load.\n{lines}")
+
+
+first = f"Profile this table and submit.\n\n{describe(table)}"
 json.dump({"model": MODEL, "max_tokens": 16000, "thinking": THINKING,
-           "cache_control": CACHE, "system": SYSTEM, "tools": TOOLS},
+           "cache_control": CACHE, "system": SYSTEM, "tools": TOOLS,
+           "first_message": first},
           open(f"{run_dir}/config.json", "w"), indent=1)
 
 
@@ -131,7 +150,7 @@ def submit(a):
 
 
 HANDLERS = {"run_sql": run_sql, "classify": sub_classify, "submit": submit}
-msgs = [{"role": "user", "content": f"Profile {table} and submit."}]
+msgs = [{"role": "user", "content": first}]
 start, done, turn = time.time(), False, -1
 try:
     for turn in range(MAX_TURNS):
