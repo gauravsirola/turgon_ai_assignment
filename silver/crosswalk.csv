@@ -1,0 +1,92 @@
+field,raw_value,value,why
+category,a/c,hvac,same trade: air conditioning
+category,ac,hvac,same trade: air conditioning
+category,air conditioning,hvac,same trade: air conditioning
+category,climate control,hvac,same trade: temperature control
+category,heating cooling,hvac,same trade: heating and cooling
+category,heating/cooling,hvac,same trade: heating and cooling
+category,hvac,hvac,canonical
+category,hvac system,hvac,same trade: hvac
+category,elec,electrical,abbreviation
+category,electrical,electrical,canonical
+category,electrical systems,electrical,same trade
+category,power,electrical,power faults are electrical work
+category,power issue,electrical,power faults are electrical work
+category,plumbing,plumbing,canonical
+category,plumbing issue,plumbing,same trade
+category,water issue,plumbing,leaks and water are plumbing work
+category,water/plumbing,plumbing,same trade
+category,exterminator,pest_control,same service: vendor name for pest work
+category,pest,pest_control,abbreviation
+category,pest control,pest_control,canonical
+category,fire alarm,fire_safety,life-safety system
+category,fire safety,fire_safety,canonical
+category,fire/safety,fire_safety,same domain
+category,sprinkler,fire_safety,life-safety system
+category,access control,security_access,badge and door control
+category,badge/access,security_access,badge and door control
+category,security,security_access,canonical
+category,security systems,security_access,same domain
+category,connectivity,it_network,network access
+category,it,it_network,abbreviation
+category,it support,it_network,same domain
+category,it/network,it_network,same domain
+category,network,it_network,canonical
+category,wifi,it_network,network access
+category,elevator,elevator,canonical
+category,elevator/escalator,elevator,same equipment class
+category,lift,elevator,british spelling
+category,vertical transport,elevator,industry term for lifts
+category,cleaning,housekeeping,same service
+category,housekeeping,housekeeping,canonical
+category,janitorial,housekeeping,same service
+category,general,general_maintenance,short form
+category,general maintenance,general_maintenance,canonical
+category,maintenance,general_maintenance,short form
+category,misc,other,no specific trade
+category,other,other,canonical
+priority,lo,low,abbreviation
+priority,low,low,canonical
+priority,med,medium,abbreviation
+priority,medium,medium,canonical
+priority,normal,medium,assumed: normal is the default middle level
+priority,hi,high,abbreviation
+priority,high,high,canonical
+priority,crit,critical,abbreviation
+priority,critical,critical,canonical
+status,open,open,canonical
+status,in progress,in_progress,snake case
+status,pending vendor,pending_vendor,snake case
+status,escalated,escalated,canonical
+status,resolved,resolved,canonical
+status,closed,closed,canonical
+submitted_by,a. garcia,Alex Garcia,assumed same person: initial + unique surname
+submitted_by,alex garcia,Alex Garcia,canonical
+submitted_by,bob martinez,Robert Martinez,assumed same person: bob is robert
+submitted_by,r. martinez,Robert Martinez,assumed same person: initial + unique surname
+submitted_by,robert martinez,Robert Martinez,canonical
+submitted_by,c. taylor,Chris Taylor,assumed same person: initial + unique surname
+submitted_by,chris taylor,Chris Taylor,canonical
+submitted_by,d. kim,David Kim,assumed same person: initial + unique surname
+submitted_by,david kim,David Kim,canonical
+submitted_by,e. brown,Emily Brown,assumed same person: initial + unique surname
+submitted_by,emily brown,Emily Brown,canonical
+submitted_by,j. doe,Jane Doe,assumed same person: only one Doe in the data
+submitted_by,jane doe,Jane Doe,canonical
+submitted_by,j. smith,John Smith,assumed same person: only one Smith in the data
+submitted_by,john smith,John Smith,canonical
+submitted_by,jordan rivera,Jordan Rivera,canonical
+submitted_by,k. lee,Karen Lee,assumed same person: initial + unique surname
+submitted_by,karen lee,Karen Lee,canonical
+submitted_by,l. chen,Lisa Chen,assumed same person: initial + unique surname
+submitted_by,lisa chen,Lisa Chen,canonical
+submitted_by,m. johnson,Michael Johnson,assumed same person: initial + unique surname
+submitted_by,michael johnson,Michael Johnson,canonical
+submitted_by,mike johnson,Michael Johnson,assumed same person: mike is michael
+submitted_by,nancy white,Nancy White,canonical
+submitted_by,pat anderson,Pat Anderson,canonical
+submitted_by,s. williams,Sarah Williams,assumed same person: initial + unique surname
+submitted_by,sarah williams,Sarah Williams,canonical
+submitted_by,sam jackson,Sam Jackson,canonical
+submitted_by,t. wilson,Tom Wilson,assumed same person: initial + unique surname
+submitted_by,tom wilson,Tom Wilson,canonical

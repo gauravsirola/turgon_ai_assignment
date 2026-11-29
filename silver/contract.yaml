@@ -1,0 +1,111 @@
+table: silver.tickets
+key: ticket_id
+
+quarantine:
+  - reason: bad_id
+    where: "ticket_id !~ '^TKT-[0-9]+$'"
+  - reason: test_row
+    where: >
+      lower(submitted_by) in ('test', 'admin', 'system')
+      or building = 'test building'
+
+columns:
+  created_at:
+    checks:
+      - name: created_at_missing
+        severity: warn
+        sql: select count(*) from silver_next.tickets where created_at is null
+  category:
+    allowed: [hvac, electrical, plumbing, pest_control, fire_safety,
+      security_access, it_network, elevator, housekeeping,
+      general_maintenance, other]
+    checks:
+      - name: category_unmapped
+        severity: warn
+        sql: select count(*) from silver_next.tickets where category is null
+  priority:
+    allowed: [low, medium, high, critical]
+  status:
+    allowed: [open, in_progress, pending_vendor, escalated, resolved, closed]
+  building:
+    allowed: [HQ Floor 1, HQ Floor 2, HQ Floor 3, Main Office, Tower A,
+      Tower B, Building 3, Building 7, Annex East, Annex West, Data Center 1,
+      Warehouse North, Warehouse South, Cafeteria Block, Parking Garage,
+      Remote Site Alpha, Remote Site Beta]
+  submitted_by:
+    checks:
+      - name: submitter_unmapped
+        severity: warn
+        sql: select count(*) from silver_next.tickets where submitted_by is null
+  cost:
+    checks:
+      - name: negative_cost
+        severity: warn
+        sql: select count(*) from silver_next.tickets where flag_negative_cost
+  sla_hours:
+    allowed: [4, 8, 24, 48, 72]
+
+cross_column:
+  - name: resolved_before_created
+    columns: [created_at, resolved_at]
+    severity: warn
+    sql: >
+      select count(*) from silver_next.tickets
+      where flag_resolved_before_created
+  - name: status_vs_resolved_at
+    columns: [status, resolved_at]
+    severity: warn
+    sql: >
+      select count(*) from silver_next.tickets
+      where flag_status_vs_resolved_at
+  - name: category_swapped_with_description
+    columns: [category, description]
+    severity: warn
+    sql: >
+      select count(*) from silver_next.tickets
+      where flag_category_swapped
+
+table_checks:
+  - name: rows_balance
+    severity: error
+    sql: >
+      select abs((select count(*) from bronze.tickets_raw)
+        - (select count(*) from silver_next.quarantine)
+        - (select count(*) from silver_next.tickets)
+        - (select count(*) - count(distinct ticket_id)
+           from bronze.tickets_raw
+           where _id not in (select _id from silver_next.quarantine)))
+  - name: key_unique
+    severity: error
+    sql: select count(*) - count(distinct ticket_id) from silver_next.tickets
+
+gold_checks:
+  - name: signal_sla_known_half
+    severity: error
+    sql: >
+      select (avg((sla_hours is null)::int) > 0.5)::int
+      from silver_next.tickets
+  - name: signal_resolved_at_known_40pct
+    severity: error
+    sql: >
+      select (avg((resolved_at is null)::int) > 0.6)::int
+      from silver_next.tickets
+  - name: signal_resolved_order_sane
+    severity: warn
+    sql: >
+      select (avg(flag_resolved_before_created::int)
+        filter (where resolved_at is not null) > 0.1)::int
+      from silver_next.tickets
+  - name: signal_cost_known_40pct
+    severity: error
+    sql: select (avg((cost is null)::int) > 0.6)::int from silver_next.tickets
+  - name: fact_matches_silver
+    severity: error
+    sql: >
+      select abs((select count(*) from gold_next.fact_ticket)
+        - (select count(*) from silver_next.tickets))
+  - name: agg_monthly_matches_fact
+    severity: error
+    sql: >
+      select abs((select sum(tickets) from gold_next.agg_monthly)
+        - (select count(*) from gold_next.fact_ticket))

@@ -1,0 +1,38 @@
+services:
+  db:
+    image: citusdata/citus:12.1
+    environment:
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 3s
+      retries: 30
+
+  pipeline:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: postgresql://postgres:postgres@db/postgres
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: python run.py
+
+  agent:
+    build: .
+    profiles: ["agents"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ANTHROPIC_API_KEY: ${API}
+      AGENT_DB_URL: postgresql://agent_ro:agent_ro@db/postgres
+    volumes:
+      - .:/app
+    working_dir: /app
