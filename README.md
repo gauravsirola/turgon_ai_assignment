@@ -136,7 +136,7 @@ category,vertical transport,elevator,Vertical transport means elevators
 ### Honest take
 
 **Contract agent: saved the profiling pass, not the writing**
-- ~30 SQL queries, ~2 min, ~$0.25–0.30 per run
+- ~30 SQL queries, ~2 min, ~$0.25–0.30 per run; writing and running them by hand would take at least ~2 hours (my estimate, not timed)
 - Typed SQL and contract still need rework and decisions; I check my work against it, not copy
 - Cross-column coverage varies from run to run
 
