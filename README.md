@@ -150,14 +150,11 @@ category,vertical transport,elevator,Vertical transport means elevators
 
 ## 3. Agent eval harness: ideas
 
-- **Goal:** rerun the same checks on every agent run and compare against a baseline before promoting a prompt or tool change
-- **Fixed test set:** a few tables with known problems, plus a golden answer (our hand-built crosswalk and contract)
-- **Run metrics** from `transcript.jsonl` and `summary.json`: turns, seconds (tool vs LLM), cost, cache-read share, tool calls and calls per turn, tool errors
-- **SQL the agent wrote:** collect every `run_sql` query and assess it with a standard SQL tool: Postgres `EXPLAIN` (valid? planner cost?) or a parser/linter (`sqlglot`, `sqlfluff`); count errors, duplicates, non-SELECT attempts, results cut at the 50-row cap
-- **Output format:** `contract.yaml` parses; every column declared; each check has name, severity, SQL; typed SQL runs over real rows
-- **Output accuracy:** crosswalk vs golden (coverage, same-group agreement); known-issue recall by keyword rubric or an LLM judge
-- **Repeatability:** run each case several times and compare mean and spread, since agent runs vary; promote a change only if it beats the baseline on cost and recall with no more errors
-- **Gates:** fail a change on an unparseable contract, any non-SELECT query, or recall below baseline
+- **Test set:** a few tables with known problems plus a golden answer (our hand-built crosswalk and contract), rerun on every prompt or tool change
+- **Run metrics:** turns, seconds, cost, tool calls and tool errors, from `transcript.jsonl` and `summary.json`
+- **SQL quality:** check every `run_sql` query with a standard SQL tool (Postgres `EXPLAIN`, or a linter such as `sqlfluff`): valid, planner cost, duplicates, results cut at the 50-row cap
+- **Output quality:** `contract.yaml` parses, typed SQL runs on real rows, crosswalk and known-issue recall against the golden answer
+- **Promotion gate:** several runs per case, compare mean and spread to the baseline, block a change that regresses
 
 ## 4. How to run
 
