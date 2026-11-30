@@ -101,10 +101,12 @@ def step(row):
     if tool == "run_sql":
         body = f"<pre>{esc(inp['query'])}</pre>"
     elif tool == "classify":
-        body = (f"<p>field <b>{esc(inp['field'])}</b>: "
-                f"{len(inp['counts'])} raw values, "
-                f"{len(inp['targets'])} targets "
-                f"({esc(', '.join(inp['targets']))})</p>")
+        col = inp.get("column") or inp.get("field")
+        raw = f"{len(inp['counts'])} raw values, " if "counts" in inp else ""
+        given = inp.get("targets")
+        targets = (f"targets given: {esc(', '.join(given))}" if given
+                   else "targets proposed by the classifier")
+        body = f"<p>column <b>{esc(col)}</b>: {raw}{targets}</p>"
     else:
         body = "<p>final proposal, saved to this folder</p>"
     return (f"<div class=step><div class=gen><span class='tool "
@@ -180,7 +182,7 @@ def outputs(run_dir):
     for name in names:
         path = f"{run_dir}/{name}"
         text = open(path, encoding="utf-8").read()
-        if name == "crosswalk.csv":
+        if name.endswith("crosswalk.csv"):
             rows = list(csv.reader(io.StringIO(text)))
             body = table(rows[1:], rows[0])
         elif name == "questions.md":
@@ -224,7 +226,10 @@ def page(run_dir):
             f"Toggle highlight</button></div>{steps(run_dir)}"
             f"<h2>Output</h2>{outputs(run_dir)}</main>"
             "<script>function tog(i){var e=document.getElementById(i);"
-            "e.hidden=!e.hidden}function hl(){document.body.classList."
+            "var open=e.hidden;"
+            "['p-sys','p-tools','p-first'].forEach(function(p){"
+            "var x=document.getElementById(p);if(x)x.hidden=true});"
+            "e.hidden=!open}function hl(){document.body.classList."
             "toggle('nohl')}</script></html>")
 
 

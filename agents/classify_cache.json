@@ -1,824 +1,1108 @@
 {
- "category|Exterminator": {
-  "raw_value": "Exterminator",
-  "value": "Pest Control",
-  "why": "Exterminator is a pest control trade",
-  "confidence": "high"
- },
- "category|Pest": {
-  "raw_value": "Pest",
-  "value": "Pest Control",
-  "why": "Short form of pest control",
-  "confidence": "high"
- },
- "category|pest control": {
-  "raw_value": "pest control",
-  "value": "Pest Control",
-  "why": "Case variant",
-  "confidence": "high"
- },
- "category|Pest Control": {
-  "raw_value": "Pest Control",
-  "value": "Pest Control",
-  "why": "Exact match",
-  "confidence": "high"
- },
- "category|Fire Safety": {
-  "raw_value": "Fire Safety",
-  "value": "Fire Safety",
-  "why": "Exact match",
-  "confidence": "high"
- },
- "category|Sprinkler": {
-  "raw_value": "Sprinkler",
-  "value": "Fire Safety",
-  "why": "Sprinklers are fire suppression systems",
-  "confidence": "medium"
- },
- "category|fire safety": {
-  "raw_value": "fire safety",
-  "value": "Fire Safety",
-  "why": "Case variant",
-  "confidence": "high"
- },
- "category|Plumbing Issue": {
-  "raw_value": "Plumbing Issue",
-  "value": "Plumbing",
-  "why": "Plumbing with suffix",
-  "confidence": "high"
- },
- "category|SECURITY": {
-  "raw_value": "SECURITY",
-  "value": "Security",
-  "why": "Case variant",
-  "confidence": "high"
- },
- "category|Fire/Safety": {
-  "raw_value": "Fire/Safety",
-  "value": "Fire Safety",
-  "why": "Punctuation variant",
-  "confidence": "high"
- },
- "category|PLUMBING": {
-  "raw_value": "PLUMBING",
-  "value": "Plumbing",
-  "why": "Case variant",
-  "confidence": "high"
- },
- "category|Housekeeping": {
-  "raw_value": "Housekeeping",
-  "value": "Cleaning",
-  "why": "Housekeeping means cleaning services",
-  "confidence": "medium"
- },
- "category|Fire Alarm": {
-  "raw_value": "Fire Alarm",
-  "value": "Fire Safety",
-  "why": "Fire alarms are fire safety systems",
-  "confidence": "high"
- },
- "category|security": {
+ "targets|bronze.tickets_raw|category": [
+  "security",
+  "plumbing",
+  "pest control",
+  "cleaning",
+  "elevator",
+  "electrical",
+  "fire safety",
+  "general maintenance",
+  "network",
+  "hvac",
+  "access control",
+  "other"
+ ],
+ "map|bronze.tickets_raw|category|security|cfd2e1e3": {
   "raw_value": "security",
-  "value": "Security",
-  "why": "Case variant",
+  "value": "security",
+  "why": "Exact match to target",
   "confidence": "high"
  },
- "category|Misc": {
-  "raw_value": "Misc",
-  "value": "Other",
-  "why": "Misc means miscellaneous",
-  "confidence": "medium"
- },
- "category|Access Control": {
-  "raw_value": "Access Control",
-  "value": "Security",
-  "why": "Access control is a security system",
-  "confidence": "high"
- },
- "category|Badge/Access": {
-  "raw_value": "Badge/Access",
-  "value": "Security",
-  "why": "Badge access is security related",
-  "confidence": "medium"
- },
- "category|Maintenance": {
-  "raw_value": "Maintenance",
-  "value": "General Maintenance",
-  "why": "Shortened form of general maintenance",
-  "confidence": "medium"
- },
- "category|water issue": {
-  "raw_value": "water issue",
-  "value": "Plumbing",
-  "why": "Water issues typically plumbing",
-  "confidence": "medium"
- },
- "category|Water/Plumbing": {
-  "raw_value": "Water/Plumbing",
-  "value": "Plumbing",
-  "why": "Contains plumbing",
-  "confidence": "high"
- },
- "category|janitorial": {
-  "raw_value": "janitorial",
-  "value": "Cleaning",
-  "why": "Janitorial is cleaning work",
-  "confidence": "high"
- },
- "category|general maintenance": {
-  "raw_value": "general maintenance",
-  "value": "General Maintenance",
-  "why": "Case variant",
-  "confidence": "high"
- },
- "category|General Maintenance": {
-  "raw_value": "General Maintenance",
-  "value": "General Maintenance",
-  "why": "Exact match",
-  "confidence": "high"
- },
- "category|ELEVATOR": {
-  "raw_value": "ELEVATOR",
-  "value": "Elevator",
-  "why": "Case variant",
-  "confidence": "high"
- },
- "category|cleaning": {
-  "raw_value": "cleaning",
-  "value": "Cleaning",
-  "why": "Case variant",
-  "confidence": "high"
- },
- "category|CLEANING": {
-  "raw_value": "CLEANING",
-  "value": "Cleaning",
-  "why": "Case variant",
-  "confidence": "high"
- },
- "category|Other": {
-  "raw_value": "Other",
-  "value": "Other",
-  "why": "Exact match",
-  "confidence": "high"
- },
- "category|Plumbing": {
-  "raw_value": "Plumbing",
-  "value": "Plumbing",
-  "why": "Exact match",
-  "confidence": "high"
- },
- "category|Vertical Transport": {
-  "raw_value": "Vertical Transport",
-  "value": "Elevator",
-  "why": "Vertical transport means elevators",
-  "confidence": "medium"
- },
- "category|Janitorial": {
-  "raw_value": "Janitorial",
-  "value": "Cleaning",
-  "why": "Janitorial is cleaning work",
-  "confidence": "high"
- },
- "category|electrical": {
-  "raw_value": "electrical",
-  "value": "Electrical",
-  "why": "Case variant",
-  "confidence": "high"
- },
- "category|Lift": {
-  "raw_value": "Lift",
-  "value": "Elevator",
-  "why": "Lift is a British term for elevator",
-  "confidence": "high"
- },
- "category|elevator/escalator": {
-  "raw_value": "elevator/escalator",
-  "value": "Elevator",
-  "why": "Includes elevator",
-  "confidence": "medium"
- },
- "category|Security": {
-  "raw_value": "Security",
-  "value": "Security",
-  "why": "Exact match",
-  "confidence": "high"
- },
- "category|plumbing": {
+ "map|bronze.tickets_raw|category|plumbing|cfd2e1e3": {
   "raw_value": "plumbing",
-  "value": "Plumbing",
-  "why": "Case variant",
+  "value": "plumbing",
+  "why": "Exact match to target",
   "confidence": "high"
  },
- "category|Security Systems": {
-  "raw_value": "Security Systems",
-  "value": "Security",
-  "why": "Security with suffix",
+ "map|bronze.tickets_raw|category|pest control|cfd2e1e3": {
+  "raw_value": "pest control",
+  "value": "pest control",
+  "why": "Exact match to target",
   "confidence": "high"
  },
- "category|Electrical Systems": {
-  "raw_value": "Electrical Systems",
-  "value": "Electrical",
-  "why": "Electrical with suffix",
+ "map|bronze.tickets_raw|category|cleaning|cfd2e1e3": {
+  "raw_value": "cleaning",
+  "value": "cleaning",
+  "why": "Exact match to target",
   "confidence": "high"
  },
- "category|IT/Network": {
-  "raw_value": "IT/Network",
-  "value": "IT/Network",
-  "why": "Exact match",
-  "confidence": "high"
- },
- "category|Connectivity": {
-  "raw_value": "Connectivity",
-  "value": "IT/Network",
-  "why": "Connectivity refers to networking",
-  "confidence": "medium"
- },
- "category|Network": {
-  "raw_value": "Network",
-  "value": "IT/Network",
-  "why": "Network part of IT/Network",
-  "confidence": "high"
- },
- "category|Elevator": {
-  "raw_value": "Elevator",
-  "value": "Elevator",
-  "why": "Exact match",
-  "confidence": "high"
- },
- "category|General": {
-  "raw_value": "General",
-  "value": "General Maintenance",
-  "why": "Short form of general maintenance",
-  "confidence": "medium"
- },
- "category|elevator": {
+ "map|bronze.tickets_raw|category|elevator|cfd2e1e3": {
   "raw_value": "elevator",
-  "value": "Elevator",
-  "why": "Case variant",
+  "value": "elevator",
+  "why": "Exact match to target",
   "confidence": "high"
  },
- "category|Cleaning": {
-  "raw_value": "Cleaning",
-  "value": "Cleaning",
-  "why": "Exact match",
+ "map|bronze.tickets_raw|category|electrical|cfd2e1e3": {
+  "raw_value": "electrical",
+  "value": "electrical",
+  "why": "Exact match to target",
   "confidence": "high"
  },
- "category|IT": {
-  "raw_value": "IT",
-  "value": "IT/Network",
-  "why": "IT part of IT/Network",
+ "map|bronze.tickets_raw|category|fire safety|cfd2e1e3": {
+  "raw_value": "fire safety",
+  "value": "fire safety",
+  "why": "Exact match to target",
   "confidence": "high"
  },
- "category|network": {
+ "map|bronze.tickets_raw|category|general maintenance|cfd2e1e3": {
+  "raw_value": "general maintenance",
+  "value": "general maintenance",
+  "why": "Exact match to target",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|janitorial|cfd2e1e3": {
+  "raw_value": "janitorial",
+  "value": "cleaning",
+  "why": "Janitorial work is cleaning",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|network|cfd2e1e3": {
   "raw_value": "network",
-  "value": "IT/Network",
-  "why": "Case variant of network",
+  "value": "network",
+  "why": "Exact match to target",
   "confidence": "high"
  },
- "category|Power": {
-  "raw_value": "Power",
-  "value": "Electrical",
-  "why": "Power issues are electrical",
-  "confidence": "medium"
- },
- "category|power issue": {
-  "raw_value": "power issue",
-  "value": "Electrical",
-  "why": "Power issue is electrical",
-  "confidence": "medium"
- },
- "category|Elec": {
-  "raw_value": "Elec",
-  "value": "Electrical",
-  "why": "Abbreviation of electrical",
-  "confidence": "high"
- },
- "category|WiFi": {
-  "raw_value": "WiFi",
-  "value": "IT/Network",
-  "why": "WiFi is network connectivity",
-  "confidence": "high"
- },
- "category|ELECTRICAL": {
-  "raw_value": "ELECTRICAL",
-  "value": "Electrical",
-  "why": "Case variant of Electrical",
-  "confidence": "high"
- },
- "category|IT Support": {
-  "raw_value": "IT Support",
-  "value": "IT/Network",
-  "why": "IT support maps to IT/Network trade",
-  "confidence": "medium"
- },
- "category|Climate Control": {
-  "raw_value": "Climate Control",
-  "value": "HVAC",
-  "why": "Climate control is HVAC synonym",
-  "confidence": "medium"
- },
- "category|Electrical": {
-  "raw_value": "Electrical",
-  "value": "Electrical",
-  "why": "Exact target match",
-  "confidence": "high"
- },
- "category|air conditioning": {
-  "raw_value": "air conditioning",
-  "value": "HVAC",
-  "why": "Air conditioning is part of HVAC",
-  "confidence": "high"
- },
- "category|hvac": {
-  "raw_value": "hvac",
-  "value": "HVAC",
-  "why": "Lowercase HVAC",
-  "confidence": "high"
- },
- "category|Heating/Cooling": {
-  "raw_value": "Heating/Cooling",
-  "value": "HVAC",
-  "why": "Heating and cooling describes HVAC",
-  "confidence": "high"
- },
- "category|AC": {
-  "raw_value": "AC",
-  "value": "HVAC",
-  "why": "AC abbreviation for air conditioning",
-  "confidence": "high"
- },
- "category|HVAC System": {
-  "raw_value": "HVAC System",
-  "value": "HVAC",
-  "why": "HVAC with extra word",
-  "confidence": "high"
- },
- "category|A/C": {
-  "raw_value": "A/C",
-  "value": "HVAC",
-  "why": "A/C abbreviation for air conditioning",
-  "confidence": "high"
- },
- "category|heating cooling": {
-  "raw_value": "heating cooling",
-  "value": "HVAC",
-  "why": "Heating cooling without slash",
-  "confidence": "high"
- },
- "category|HVAC": {
-  "raw_value": "HVAC",
-  "value": "HVAC",
-  "why": "Exact target match",
-  "confidence": "high"
- },
- "category|unknown": {
-  "raw_value": "unknown",
-  "value": "unknown",
-  "why": "Literal unknown placeholder",
-  "confidence": "high"
- },
- "category|": {
-  "raw_value": "",
-  "value": "NULL",
-  "why": "Empty string means missing value",
-  "confidence": "medium"
- },
- "category|NULL": {
-  "raw_value": "NULL",
-  "value": "NULL",
-  "why": "Literal NULL target",
-  "confidence": "high"
- },
- "category|???": {
-  "raw_value": "???",
-  "value": "unknown",
-  "why": "Placeholder with no category meaning",
-  "confidence": "high"
- },
- "category|DELETE ME": {
-  "raw_value": "DELETE ME",
-  "value": "unknown",
-  "why": "Junk instruction text, not a category",
-  "confidence": "high"
- },
- "category|asdf": {
-  "raw_value": "asdf",
-  "value": "unknown",
-  "why": "Keyboard mash junk",
-  "confidence": "high"
- },
- "category|test": {
-  "raw_value": "test",
-  "value": "unknown",
-  "why": "Test text",
-  "confidence": "high"
- },
- "priority|": {
-  "raw_value": "",
-  "value": "NULL",
-  "why": "Empty string means no priority given",
-  "confidence": "high"
- },
- "priority|hi": {
-  "raw_value": "hi",
-  "value": "High",
-  "why": "Common abbreviation of high",
-  "confidence": "high"
- },
- "priority|high": {
-  "raw_value": "high",
-  "value": "High",
-  "why": "Lowercase variant of High",
-  "confidence": "high"
- },
- "priority|critical": {
-  "raw_value": "critical",
-  "value": "Critical",
-  "why": "Lowercase variant of Critical",
-  "confidence": "high"
- },
- "priority|CRITICAL": {
-  "raw_value": "CRITICAL",
-  "value": "Critical",
-  "why": "Uppercase variant of Critical",
-  "confidence": "high"
- },
- "priority|medium": {
-  "raw_value": "medium",
-  "value": "Medium",
-  "why": "Lowercase variant of Medium",
-  "confidence": "high"
- },
- "priority|med": {
-  "raw_value": "med",
-  "value": "Medium",
-  "why": "Common abbreviation of medium",
-  "confidence": "high"
- },
- "priority|Medium": {
-  "raw_value": "Medium",
-  "value": "Medium",
-  "why": "Exact target match",
-  "confidence": "high"
- },
- "priority|Critical": {
-  "raw_value": "Critical",
-  "value": "Critical",
-  "why": "Exact target match",
-  "confidence": "high"
- },
- "priority|Low": {
-  "raw_value": "Low",
-  "value": "Low",
-  "why": "Exact target match",
-  "confidence": "high"
- },
- "priority|LOW": {
-  "raw_value": "LOW",
-  "value": "Low",
-  "why": "Uppercase variant of Low",
-  "confidence": "high"
- },
- "priority|High": {
-  "raw_value": "High",
-  "value": "High",
-  "why": "Exact target match",
-  "confidence": "high"
- },
- "priority|Normal": {
-  "raw_value": "Normal",
-  "value": "Medium",
-  "why": "Normal usually means default medium priority",
-  "confidence": "low"
- },
- "priority|low": {
-  "raw_value": "low",
-  "value": "Low",
-  "why": "Lowercase variant of Low",
-  "confidence": "high"
- },
- "priority|lo": {
-  "raw_value": "lo",
-  "value": "Low",
-  "why": "Common abbreviation of low",
-  "confidence": "high"
- },
- "priority|crit": {
-  "raw_value": "crit",
-  "value": "Critical",
-  "why": "Abbreviation of critical",
-  "confidence": "high"
- },
- "priority|HIGH": {
-  "raw_value": "HIGH",
-  "value": "High",
-  "why": "Uppercase variant of High",
-  "confidence": "high"
- },
- "priority|MED": {
-  "raw_value": "MED",
-  "value": "Medium",
-  "why": "Uppercase abbreviation of medium",
-  "confidence": "high"
- },
- "priority|urgent!!!": {
-  "raw_value": "urgent!!!",
-  "value": "Critical",
-  "why": "Urgent with emphasis suggests top priority",
-  "confidence": "low"
- },
- "priority|ASAP": {
-  "raw_value": "ASAP",
-  "value": "High",
-  "why": "Implies urgency, but not clearly critical",
-  "confidence": "low"
- },
- "priority|???": {
-  "raw_value": "???",
-  "value": "unknown",
-  "why": "Placeholder punctuation, no priority meaning",
-  "confidence": "high"
- },
- "priority|null": {
-  "raw_value": "null",
-  "value": "NULL",
-  "why": "Literal null text matches NULL target",
-  "confidence": "high"
- },
- "category|exterminator": {
+ "map|bronze.tickets_raw|category|exterminator|cfd2e1e3": {
   "raw_value": "exterminator",
-  "value": "Pest Control",
-  "why": "Exterminator is a pest control trade",
+  "value": "pest control",
+  "why": "Exterminators do pest control",
   "confidence": "high"
  },
- "category|pest": {
+ "map|bronze.tickets_raw|category|pest|cfd2e1e3": {
   "raw_value": "pest",
-  "value": "Pest Control",
+  "value": "pest control",
   "why": "Short form of pest control",
   "confidence": "high"
  },
- "category|sprinkler": {
+ "map|bronze.tickets_raw|category|hvac|cfd2e1e3": {
+  "raw_value": "hvac",
+  "value": "hvac",
+  "why": "Exact match to target",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|sprinkler|cfd2e1e3": {
   "raw_value": "sprinkler",
-  "value": "Fire Safety",
+  "value": "fire safety",
   "why": "Sprinklers are fire suppression systems",
   "confidence": "medium"
  },
- "category|plumbing issue": {
+ "map|bronze.tickets_raw|category|plumbing issue|cfd2e1e3": {
   "raw_value": "plumbing issue",
-  "value": "Plumbing",
-  "why": "Mentions plumbing directly",
+  "value": "plumbing",
+  "why": "Plumbing with issue suffix",
   "confidence": "high"
  },
- "category|fire/safety": {
+ "map|bronze.tickets_raw|category|fire/safety|cfd2e1e3": {
   "raw_value": "fire/safety",
-  "value": "Fire Safety",
-  "why": "Obvious variant of Fire Safety",
+  "value": "fire safety",
+  "why": "Punctuation variant of fire safety",
   "confidence": "high"
  },
- "category|housekeeping": {
+ "map|bronze.tickets_raw|category|housekeeping|cfd2e1e3": {
   "raw_value": "housekeeping",
-  "value": "Janitorial",
-  "why": "Housekeeping is cleaning service",
-  "confidence": "medium"
+  "value": "cleaning",
+  "why": "Housekeeping means cleaning",
+  "confidence": "high"
  },
- "category|fire alarm": {
+ "map|bronze.tickets_raw|category|fire alarm|cfd2e1e3": {
   "raw_value": "fire alarm",
-  "value": "Fire Safety",
-  "why": "Fire alarms are fire safety systems",
+  "value": "fire safety",
+  "why": "Fire alarms are fire safety equipment",
   "confidence": "high"
  },
- "category|misc": {
-  "raw_value": "misc",
-  "value": "Other",
-  "why": "Misc means miscellaneous",
-  "confidence": "high"
- },
- "category|access control": {
+ "map|bronze.tickets_raw|category|access control|cfd2e1e3": {
   "raw_value": "access control",
-  "value": "Security",
-  "why": "Access control is a security function",
+  "value": "access control",
+  "why": "Exact match to target",
   "confidence": "high"
  },
- "category|badge/access": {
+ "map|bronze.tickets_raw|category|misc|cfd2e1e3": {
+  "raw_value": "misc",
+  "value": "other",
+  "why": "Misc means miscellaneous/other",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|badge/access|cfd2e1e3": {
   "raw_value": "badge/access",
-  "value": "Security",
-  "why": "Badge access is a security system",
+  "value": "access control",
+  "why": "Badge access is access control",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|maintenance|cfd2e1e3": {
+  "raw_value": "maintenance",
+  "value": "general maintenance",
+  "why": "Shortened general maintenance",
   "confidence": "medium"
  },
- "category|maintenance": {
-  "raw_value": "maintenance",
-  "value": "General Maintenance",
-  "why": "Maintenance maps to General Maintenance",
-  "confidence": "high"
+ "map|bronze.tickets_raw|category|water issue|cfd2e1e3": {
+  "raw_value": "water issue",
+  "value": "plumbing",
+  "why": "Water problems typically plumbing",
+  "confidence": "medium"
  },
- "category|water/plumbing": {
+ "map|bronze.tickets_raw|category|water/plumbing|cfd2e1e3": {
   "raw_value": "water/plumbing",
-  "value": "Plumbing",
-  "why": "Water/plumbing refers to plumbing",
+  "value": "plumbing",
+  "why": "Includes plumbing explicitly",
   "confidence": "high"
  },
- "category|other": {
+ "map|bronze.tickets_raw|category|other|cfd2e1e3": {
   "raw_value": "other",
-  "value": "Other",
-  "why": "Exact match to Other",
+  "value": "other",
+  "why": "Exact match to target",
   "confidence": "high"
  },
- "category|vertical transport": {
+ "map|bronze.tickets_raw|category|vertical transport|cfd2e1e3": {
   "raw_value": "vertical transport",
-  "value": "Elevator",
+  "value": "elevator",
   "why": "Vertical transport means elevators",
   "confidence": "high"
  },
- "category|lift": {
+ "map|bronze.tickets_raw|category|lift|cfd2e1e3": {
   "raw_value": "lift",
-  "value": "Elevator",
+  "value": "elevator",
   "why": "Lift is a synonym for elevator",
   "confidence": "high"
  },
- "category|security systems": {
+ "map|bronze.tickets_raw|category|elevator/escalator|cfd2e1e3": {
+  "raw_value": "elevator/escalator",
+  "value": "elevator",
+  "why": "Elevator named first in the pair",
+  "confidence": "medium"
+ },
+ "map|bronze.tickets_raw|category|security systems|cfd2e1e3": {
   "raw_value": "security systems",
-  "value": "Security",
-  "why": "Mentions security directly",
+  "value": "security",
+  "why": "Security with systems suffix",
   "confidence": "high"
  },
- "category|electrical systems": {
+ "map|bronze.tickets_raw|category|electrical systems|cfd2e1e3": {
   "raw_value": "electrical systems",
-  "value": "Electrical",
-  "why": "Mentions electrical directly",
+  "value": "electrical",
+  "why": "Electrical with systems suffix",
   "confidence": "high"
  },
- "category|connectivity": {
+ "map|bronze.tickets_raw|category|connectivity|cfd2e1e3": {
   "raw_value": "connectivity",
-  "value": "IT/Network",
-  "why": "Connectivity implies network issues",
+  "value": "network",
+  "why": "Connectivity refers to network",
   "confidence": "medium"
  },
- "category|it/network": {
+ "map|bronze.tickets_raw|category|it/network|cfd2e1e3": {
   "raw_value": "it/network",
-  "value": "IT/Network",
-  "why": "Exact match ignoring case",
+  "value": "network",
+  "why": "Includes network explicitly",
   "confidence": "high"
  },
- "category|general": {
+ "map|bronze.tickets_raw|category|general|cfd2e1e3": {
   "raw_value": "general",
-  "value": "General Maintenance",
-  "why": "General likely means general maintenance",
+  "value": "general maintenance",
+  "why": "Short form of general maintenance",
   "confidence": "medium"
  },
- "category|it": {
+ "map|bronze.tickets_raw|category|it|cfd2e1e3": {
   "raw_value": "it",
-  "value": "IT/Network",
-  "why": "IT abbreviation for information technology",
-  "confidence": "high"
+  "value": "network",
+  "why": "IT closest to network target",
+  "confidence": "low"
  },
- "category|power": {
+ "map|bronze.tickets_raw|category|power|cfd2e1e3": {
   "raw_value": "power",
-  "value": "Electrical",
-  "why": "Power refers to electrical supply",
+  "value": "electrical",
+  "why": "Power relates to electrical",
   "confidence": "medium"
  },
- "category|elec": {
+ "map|bronze.tickets_raw|category|elec|cfd2e1e3": {
   "raw_value": "elec",
-  "value": "Electrical",
+  "value": "electrical",
   "why": "Abbreviation of electrical",
   "confidence": "high"
  },
- "category|wifi": {
+ "map|bronze.tickets_raw|category|power issue|cfd2e1e3": {
+  "raw_value": "power issue",
+  "value": "electrical",
+  "why": "Power problems are electrical",
+  "confidence": "medium"
+ },
+ "map|bronze.tickets_raw|category|wifi|cfd2e1e3": {
   "raw_value": "wifi",
-  "value": "IT/Network",
-  "why": "Wifi is network service",
+  "value": "network",
+  "why": "WiFi is network service",
   "confidence": "high"
  },
- "category|it support": {
+ "map|bronze.tickets_raw|category|it support|cfd2e1e3": {
   "raw_value": "it support",
-  "value": "IT/Network",
-  "why": "IT support maps to IT/Network",
-  "confidence": "high"
+  "value": "network",
+  "why": "IT support closest to network",
+  "confidence": "low"
  },
- "category|climate control": {
+ "map|bronze.tickets_raw|category|climate control|cfd2e1e3": {
   "raw_value": "climate control",
-  "value": "HVAC",
-  "why": "Climate control is HVAC function",
+  "value": "hvac",
+  "why": "Climate control is HVAC",
   "confidence": "high"
  },
- "category|heating/cooling": {
+ "map|bronze.tickets_raw|category|air conditioning|cfd2e1e3": {
+  "raw_value": "air conditioning",
+  "value": "hvac",
+  "why": "Air conditioning is HVAC",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|heating/cooling|cfd2e1e3": {
   "raw_value": "heating/cooling",
-  "value": "HVAC",
+  "value": "hvac",
   "why": "Heating and cooling is HVAC",
   "confidence": "high"
  },
- "category|ac": {
+ "map|bronze.tickets_raw|category|ac|cfd2e1e3": {
   "raw_value": "ac",
-  "value": "HVAC",
-  "why": "AC means air conditioning",
+  "value": "hvac",
+  "why": "AC abbreviation for air conditioning",
   "confidence": "high"
  },
- "category|a/c": {
+ "map|bronze.tickets_raw|category|a/c|cfd2e1e3": {
   "raw_value": "a/c",
-  "value": "HVAC",
-  "why": "A/C means air conditioning",
+  "value": "hvac",
+  "why": "A/C abbreviation for air conditioning",
   "confidence": "high"
  },
- "category|hvac system": {
+ "map|bronze.tickets_raw|category|hvac system|cfd2e1e3": {
   "raw_value": "hvac system",
-  "value": "HVAC",
-  "why": "Mentions HVAC directly",
+  "value": "hvac",
+  "why": "HVAC with system suffix",
   "confidence": "high"
  },
- "category|delete me": {
+ "map|bronze.tickets_raw|category|heating cooling|cfd2e1e3": {
+  "raw_value": "heating cooling",
+  "value": "hvac",
+  "why": "Heating cooling is HVAC",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|unknown|cfd2e1e3": {
+  "raw_value": "unknown",
+  "value": "unknown",
+  "why": "Explicitly unknown",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|delete me|cfd2e1e3": {
   "raw_value": "delete me",
   "value": "unknown",
-  "why": "Junk instruction-like text, not a category",
+  "why": "Junk placeholder text",
   "confidence": "high"
  },
- "category|null": {
+ "map|bronze.tickets_raw|category|asdf|cfd2e1e3": {
+  "raw_value": "asdf",
+  "value": "unknown",
+  "why": "Keyboard mash, no meaning",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|null|cfd2e1e3": {
   "raw_value": "null",
-  "value": "NULL",
-  "why": "Literal null string maps to NULL",
+  "value": "unknown",
+  "why": "Null placeholder, no category",
   "confidence": "high"
  },
- "priority|normal": {
-  "raw_value": "normal",
-  "value": "Medium",
-  "why": "'normal' is a common synonym for medium/standard priority",
+ "map|bronze.tickets_raw|category|test|cfd2e1e3": {
+  "raw_value": "test",
+  "value": "unknown",
+  "why": "Placeholder test value, no category evidence",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|???|cfd2e1e3": {
+  "raw_value": "???",
+  "value": "unknown",
+  "why": "No meaningful content",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|bugs in office remote site beta|cfd2e1e3": {
+  "raw_value": "bugs in office remote site beta",
+  "value": "pest control",
+  "why": "Bugs indicate pest issue",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|cold|cfd2e1e3": {
+  "raw_value": "cold",
+  "value": "hvac",
+  "why": "Temperature complaint, vague",
+  "confidence": "low"
+ },
+ "map|bronze.tickets_raw|category|restrooms on 7 floor haven't been serviced today.|cfd2e1e3": {
+  "raw_value": "restrooms on 7 floor haven't been serviced today.",
+  "value": "cleaning",
+  "why": "Restroom servicing is cleaning",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|bird droppings on parking garage entrance canopy. looks unpr|cfd2e1e3": {
+  "raw_value": "bird droppings on parking garage entrance canopy. looks unpr",
+  "value": "cleaning",
+  "why": "Droppings need cleaning; could be pest",
   "confidence": "medium"
  },
- "priority|asap": {
-  "raw_value": "asap",
-  "value": "High",
-  "why": "'asap' signals urgency; not clearly critical",
-  "confidence": "low"
+ "map|bronze.tickets_raw|category|breaker keeps tripping in server room 696. critical \u2014 affect|cfd2e1e3": {
+  "raw_value": "breaker keeps tripping in server room 696. critical \u2014 affect",
+  "value": "electrical",
+  "why": "Breaker tripping is electrical",
+  "confidence": "high"
  },
- "category|cold": {
-  "raw_value": "cold",
-  "value": "HVAC",
-  "why": "Complaint of cold suggests heating/cooling issue; vague",
-  "confidence": "low"
+ "map|bronze.tickets_raw|category|elevator a-001 stuck between floors 4 and 12. no one inside|cfd2e1e3": {
+  "raw_value": "elevator a-001 stuck between floors 4 and 12. no one inside",
+  "value": "elevator",
+  "why": "Elevator stuck",
+  "confidence": "high"
  },
- "category|pipe burst": {
+ "map|bronze.tickets_raw|category|elevator buttons for floor 1 not responding. hq floor 1.|cfd2e1e3": {
+  "raw_value": "elevator buttons for floor 1 not responding. hq floor 1.",
+  "value": "elevator",
+  "why": "Elevator buttons issue",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|elevator e-048 stuck between floors 2 and 9. no one inside (|cfd2e1e3": {
+  "raw_value": "elevator e-048 stuck between floors 2 and 9. no one inside (",
+  "value": "elevator",
+  "why": "Elevator stuck",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|elevator making grinding noise. annex east main elevator.|cfd2e1e3": {
+  "raw_value": "elevator making grinding noise. annex east main elevator.",
+  "value": "elevator",
+  "why": "Elevator noise",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|elevator making grinding noise. annex west main elevator.|cfd2e1e3": {
+  "raw_value": "elevator making grinding noise. annex west main elevator.",
+  "value": "elevator",
+  "why": "Elevator noise",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|elevator out of order again parking garage|cfd2e1e3": {
+  "raw_value": "elevator out of order again parking garage",
+  "value": "elevator",
+  "why": "Elevator out of order",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|emergency exit sign burnt out, hq floor 2 6 floor east stair|cfd2e1e3": {
+  "raw_value": "emergency exit sign burnt out, hq floor 2 6 floor east stair",
+  "value": "fire safety",
+  "why": "Emergency exit sign is life-safety equipment",
+  "confidence": "medium"
+ },
+ "map|bronze.tickets_raw|category|emergency exit sign burnt out, main office 8 floor east stai|cfd2e1e3": {
+  "raw_value": "emergency exit sign burnt out, main office 8 floor east stai",
+  "value": "fire safety",
+  "why": "Emergency exit sign is life-safety equipment",
+  "confidence": "medium"
+ },
+ "map|bronze.tickets_raw|category|faucet in remote site alpha kitchen won't turn off completel|cfd2e1e3": {
+  "raw_value": "faucet in remote site alpha kitchen won't turn off completel",
+  "value": "plumbing",
+  "why": "Faucet issue",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|fire extinguisher expired in hallway near room 470, tower b.|cfd2e1e3": {
+  "raw_value": "fire extinguisher expired in hallway near room 470, tower b.",
+  "value": "fire safety",
+  "why": "Fire extinguisher expired",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|furniture request \u2014 need 3 additional chairs for room 778.|cfd2e1e3": {
+  "raw_value": "furniture request \u2014 need 3 additional chairs for room 778.",
+  "value": "other",
+  "why": "Furniture request fits no specific category",
+  "confidence": "medium"
+ },
+ "map|bronze.tickets_raw|category|hot water not working in annex east. multiple sinks affected|cfd2e1e3": {
+  "raw_value": "hot water not working in annex east. multiple sinks affected",
+  "value": "plumbing",
+  "why": "Hot water supply issue",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|hot water not working in building 7. multiple sinks affected|cfd2e1e3": {
+  "raw_value": "hot water not working in building 7. multiple sinks affected",
+  "value": "plumbing",
+  "why": "Hot water supply issue",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|hot water not working in cafeteria block. multiple sinks aff|cfd2e1e3": {
+  "raw_value": "hot water not working in cafeteria block. multiple sinks aff",
+  "value": "plumbing",
+  "why": "Hot water supply issue",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|hot water not working in tower b. multiple sinks affected.|cfd2e1e3": {
+  "raw_value": "hot water not working in tower b. multiple sinks affected.",
+  "value": "plumbing",
+  "why": "Hot water supply issue",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|need access card programmed for new employee starting monday|cfd2e1e3": {
+  "raw_value": "need access card programmed for new employee starting monday",
+  "value": "access control",
+  "why": "Access card programming",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|need more outlets in conf room 387|cfd2e1e3": {
+  "raw_value": "need more outlets in conf room 387",
+  "value": "electrical",
+  "why": "Outlets request is electrical",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|need more outlets in conf room 861|cfd2e1e3": {
+  "raw_value": "need more outlets in conf room 861",
+  "value": "electrical",
+  "why": "Outlets request is electrical",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|network jack at desk 301 not active. new hire needs connecti|cfd2e1e3": {
+  "raw_value": "network jack at desk 301 not active. new hire needs connecti",
+  "value": "network",
+  "why": "Network jack inactive",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|pipe burst|cfd2e1e3": {
   "raw_value": "pipe burst",
-  "value": "Plumbing",
-  "why": "Burst pipe is a plumbing problem",
+  "value": "plumbing",
+  "why": "Burst pipe",
   "confidence": "high"
  },
- "status|Closed": {
-  "raw_value": "Closed",
-  "value": "Closed",
-  "why": "Exact match to target",
+ "map|bronze.tickets_raw|category|restrooms on 2 floor haven't been serviced today.|cfd2e1e3": {
+  "raw_value": "restrooms on 2 floor haven't been serviced today.",
+  "value": "cleaning",
+  "why": "Restroom servicing is cleaning",
   "confidence": "high"
  },
- "status|Escalated": {
-  "raw_value": "Escalated",
-  "value": "Escalated",
-  "why": "Exact match to target",
+ "map|bronze.tickets_raw|category|security camera a-040 offline since yesterday. covers parkin|cfd2e1e3": {
+  "raw_value": "security camera a-040 offline since yesterday. covers parkin",
+  "value": "security",
+  "why": "Security camera offline",
   "confidence": "high"
  },
- "status|In Progress": {
-  "raw_value": "In Progress",
+ "map|bronze.tickets_raw|category|security camera e-049 offline since yesterday. covers parkin|cfd2e1e3": {
+  "raw_value": "security camera e-049 offline since yesterday. covers parkin",
+  "value": "security",
+  "why": "Security camera offline",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|smoke detector beeping tower a|cfd2e1e3": {
+  "raw_value": "smoke detector beeping tower a",
+  "value": "fire safety",
+  "why": "Smoke detector issue",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|temperature control issue in conference room 379. the thermo|cfd2e1e3": {
+  "raw_value": "temperature control issue in conference room 379. the thermo",
+  "value": "hvac",
+  "why": "Thermostat/temperature control",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|temperature control issue in conference room 618. the thermo|cfd2e1e3": {
+  "raw_value": "temperature control issue in conference room 618. the thermo",
+  "value": "hvac",
+  "why": "Thermostat/temperature control",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|the ac unit on 6 floor is not working. room temp is around 5|cfd2e1e3": {
+  "raw_value": "the ac unit on 6 floor is not working. room temp is around 5",
+  "value": "hvac",
+  "why": "AC unit not working",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|toilet in 7 floor men's restroom is overflowing. urgent.|cfd2e1e3": {
+  "raw_value": "toilet in 7 floor men's restroom is overflowing. urgent.",
+  "value": "plumbing",
+  "why": "Overflowing toilet",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|trash overflowing in kitchen area annex west|cfd2e1e3": {
+  "raw_value": "trash overflowing in kitchen area annex west",
+  "value": "cleaning",
+  "why": "Trash overflow needs cleaning",
+  "confidence": "medium"
+ },
+ "map|bronze.tickets_raw|category|trash overflowing in kitchen area cafeteria block|cfd2e1e3": {
+  "raw_value": "trash overflowing in kitchen area cafeteria block",
+  "value": "cleaning",
+  "why": "Trash overflow needs cleaning",
+  "confidence": "medium"
+ },
+ "map|bronze.tickets_raw|category|trash overflowing in kitchen area hq floor 1|cfd2e1e3": {
+  "raw_value": "trash overflowing in kitchen area hq floor 1",
+  "value": "cleaning",
+  "why": "Trash overflow needs cleaning",
+  "confidence": "medium"
+ },
+ "map|bronze.tickets_raw|category|unit c-050 cycling on and off every few minutes. coils might|cfd2e1e3": {
+  "raw_value": "unit c-050 cycling on and off every few minutes. coils might",
+  "value": "hvac",
+  "why": "Unit cycling, coils mentioned",
+  "confidence": "medium"
+ },
+ "map|bronze.tickets_raw|category|unit h-008 cycling on and off every few minutes. coils might|cfd2e1e3": {
+  "raw_value": "unit h-008 cycling on and off every few minutes. coils might",
+  "value": "hvac",
+  "why": "Unit cycling, coils mentioned",
+  "confidence": "medium"
+ },
+ "map|bronze.tickets_raw|category|vpn issues from hq floor 1 conference room. can't connect to|cfd2e1e3": {
+  "raw_value": "vpn issues from hq floor 1 conference room. can't connect to",
+  "value": "network",
+  "why": "VPN connectivity issue",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|vpn issues from remote site alpha conference room. can't con|cfd2e1e3": {
+  "raw_value": "vpn issues from remote site alpha conference room. can't con",
+  "value": "network",
+  "why": "VPN connectivity issue",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|vpn issues from warehouse north conference room. can't conne|cfd2e1e3": {
+  "raw_value": "vpn issues from warehouse north conference room. can't conne",
+  "value": "network",
+  "why": "VPN connectivity issue",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|wasp nest forming on hq floor 3 exterior, near entrance.|cfd2e1e3": {
+  "raw_value": "wasp nest forming on hq floor 3 exterior, near entrance.",
+  "value": "pest control",
+  "why": "Wasp nest",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|water leak detected in ceiling tiles, building 7 room 805. a|cfd2e1e3": {
+  "raw_value": "water leak detected in ceiling tiles, building 7 room 805. a",
+  "value": "plumbing",
+  "why": "Water leak in ceiling",
+  "confidence": "medium"
+ },
+ "map|bronze.tickets_raw|category|wheelchair-accessible elevator in annex east has expired ins|cfd2e1e3": {
+  "raw_value": "wheelchair-accessible elevator in annex east has expired ins",
+  "value": "elevator",
+  "why": "Elevator with expired inspection",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|wifi down on 4 floor, building 7. multiple users affected.|cfd2e1e3": {
+  "raw_value": "wifi down on 4 floor, building 7. multiple users affected.",
+  "value": "network",
+  "why": "Wifi outage",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|category|window cracked hq floor 2 6 floor|cfd2e1e3": {
+  "raw_value": "window cracked hq floor 2 6 floor",
+  "value": "general maintenance",
+  "why": "Cracked window repair",
+  "confidence": "medium"
+ },
+ "targets|bronze.tickets_raw|priority": [
+  "low",
+  "medium",
+  "high",
+  "critical"
+ ],
+ "map|bronze.tickets_raw|priority|critical|136f2b38": {
+  "raw_value": "critical",
+  "value": "critical",
+  "why": "Exact match to target critical",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|priority|high|136f2b38": {
+  "raw_value": "high",
+  "value": "high",
+  "why": "Exact match to target high",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|priority|low|136f2b38": {
+  "raw_value": "low",
+  "value": "low",
+  "why": "Exact match to target low",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|priority|medium|136f2b38": {
+  "raw_value": "medium",
+  "value": "medium",
+  "why": "Exact match to target medium",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|priority|med|136f2b38": {
+  "raw_value": "med",
+  "value": "medium",
+  "why": "Common abbreviation of medium",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|priority|hi|136f2b38": {
+  "raw_value": "hi",
+  "value": "high",
+  "why": "Common abbreviation of high",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|priority|normal|136f2b38": {
+  "raw_value": "normal",
+  "value": "medium",
+  "why": "Normal usually denotes the middle priority level",
+  "confidence": "medium"
+ },
+ "map|bronze.tickets_raw|priority|lo|136f2b38": {
+  "raw_value": "lo",
+  "value": "low",
+  "why": "Common abbreviation of low",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|priority|crit|136f2b38": {
+  "raw_value": "crit",
+  "value": "critical",
+  "why": "Common abbreviation of critical",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|priority|urgent!!!|136f2b38": {
+  "raw_value": "urgent!!!",
+  "value": "critical",
+  "why": "Emphatic urgency suggests top priority",
+  "confidence": "medium"
+ },
+ "map|bronze.tickets_raw|priority|asap|136f2b38": {
+  "raw_value": "asap",
+  "value": "high",
+  "why": "Implies time pressure but not clearly critical",
+  "confidence": "low"
+ },
+ "map|bronze.tickets_raw|priority|???|136f2b38": {
+  "raw_value": "???",
+  "value": "unknown",
+  "why": "No meaningful priority information",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|priority|null|136f2b38": {
+  "raw_value": "null",
+  "value": "unknown",
+  "why": "Null string indicates missing value",
+  "confidence": "high"
+ },
+ "targets|bronze.tickets_raw|status": [
+  "In Progress",
+  "Pending Vendor",
+  "Escalated",
+  "Open",
+  "Closed",
+  "Resolved"
+ ],
+ "map|bronze.tickets_raw|status|in progress|01e25c48": {
+  "raw_value": "in progress",
   "value": "In Progress",
-  "why": "Exact match to target",
+  "why": "Case-insensitive exact match to target",
   "confidence": "high"
  },
- "status|Open": {
-  "raw_value": "Open",
-  "value": "Open",
-  "why": "Exact match to target",
-  "confidence": "high"
- },
- "status|Pending Vendor": {
-  "raw_value": "Pending Vendor",
+ "map|bronze.tickets_raw|status|pending vendor|01e25c48": {
+  "raw_value": "pending vendor",
   "value": "Pending Vendor",
-  "why": "Exact match to target",
+  "why": "Case-insensitive exact match to target",
   "confidence": "high"
  },
- "status|Resolved": {
-  "raw_value": "Resolved",
+ "map|bronze.tickets_raw|status|escalated|01e25c48": {
+  "raw_value": "escalated",
+  "value": "Escalated",
+  "why": "Case-insensitive exact match to target",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|status|open|01e25c48": {
+  "raw_value": "open",
+  "value": "Open",
+  "why": "Case-insensitive exact match to target",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|status|closed|01e25c48": {
+  "raw_value": "closed",
+  "value": "Closed",
+  "why": "Case-insensitive exact match to target",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|status|resolved|01e25c48": {
+  "raw_value": "resolved",
   "value": "Resolved",
-  "why": "Exact match to target",
+  "why": "Case-insensitive exact match to target",
   "confidence": "high"
  },
- "status|NULL": {
-  "raw_value": "NULL",
-  "value": "UNKNOWN",
+ "map|bronze.tickets_raw|status|null|01e25c48": {
+  "raw_value": "null",
+  "value": "unknown",
   "why": "Null placeholder, no status information",
   "confidence": "high"
  },
- "status|unknown": {
+ "map|bronze.tickets_raw|status|unknown|01e25c48": {
   "raw_value": "unknown",
   "value": "unknown",
-  "why": "Literal unknown, no status information",
+  "why": "Explicitly states status is unknown",
   "confidence": "high"
  },
- "status|???": {
+ "map|bronze.tickets_raw|status|???|01e25c48": {
   "raw_value": "???",
-  "value": "UNKNOWN",
-  "why": "Placeholder junk, no status information",
+  "value": "unknown",
+  "why": "Placeholder punctuation, no status evidence",
   "confidence": "high"
  },
- "status|": {
-  "raw_value": "",
-  "value": "UNKNOWN",
-  "why": "Empty string, no status information",
+ "targets|bronze.tickets_raw|building": [
+  "Remote Site Beta",
+  "HQ Floor 1",
+  "Remote Site Alpha",
+  "Data Center 1",
+  "HQ Floor 2",
+  "Building 7",
+  "Building 3",
+  "Main Office",
+  "Tower A",
+  "Warehouse North",
+  "Annex West",
+  "Cafeteria Block",
+  "Parking Garage",
+  "Annex East",
+  "HQ Floor 3",
+  "Warehouse South",
+  "Tower B",
+  "Test Building"
+ ],
+ "map|bronze.tickets_raw|building|remote site beta|a1b609c2": {
+  "raw_value": "remote site beta",
+  "value": "Remote Site Beta",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|building|hq floor 1|a1b609c2": {
+  "raw_value": "hq floor 1",
+  "value": "HQ Floor 1",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|building|remote site alpha|a1b609c2": {
+  "raw_value": "remote site alpha",
+  "value": "Remote Site Alpha",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|building|data center 1|a1b609c2": {
+  "raw_value": "data center 1",
+  "value": "Data Center 1",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|building|hq floor 2|a1b609c2": {
+  "raw_value": "hq floor 2",
+  "value": "HQ Floor 2",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|building|building 7|a1b609c2": {
+  "raw_value": "building 7",
+  "value": "Building 7",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|building|building 3|a1b609c2": {
+  "raw_value": "building 3",
+  "value": "Building 3",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|building|main office|a1b609c2": {
+  "raw_value": "main office",
+  "value": "Main Office",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|building|tower a|a1b609c2": {
+  "raw_value": "tower a",
+  "value": "Tower A",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|building|warehouse north|a1b609c2": {
+  "raw_value": "warehouse north",
+  "value": "Warehouse North",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|building|annex west|a1b609c2": {
+  "raw_value": "annex west",
+  "value": "Annex West",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|building|cafeteria block|a1b609c2": {
+  "raw_value": "cafeteria block",
+  "value": "Cafeteria Block",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|building|parking garage|a1b609c2": {
+  "raw_value": "parking garage",
+  "value": "Parking Garage",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|building|annex east|a1b609c2": {
+  "raw_value": "annex east",
+  "value": "Annex East",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|building|hq floor 3|a1b609c2": {
+  "raw_value": "hq floor 3",
+  "value": "HQ Floor 3",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|building|warehouse south|a1b609c2": {
+  "raw_value": "warehouse south",
+  "value": "Warehouse South",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|building|tower b|a1b609c2": {
+  "raw_value": "tower b",
+  "value": "Tower B",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|building|???|a1b609c2": {
+  "raw_value": "???",
+  "value": "unknown",
+  "why": "Placeholder with no location information",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|building|unknown|a1b609c2": {
+  "raw_value": "unknown",
+  "value": "unknown",
+  "why": "Explicitly states unknown",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|building|test building|a1b609c2": {
+  "raw_value": "test building",
+  "value": "Test Building",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "targets|bronze.tickets_raw|submitted_by": [
+  "Jane Doe",
+  "John Smith",
+  "David Kim",
+  "Chris Taylor",
+  "Emily Brown",
+  "Michael Johnson",
+  "Jordan Rivera",
+  "Robert Martinez",
+  "Sarah Williams",
+  "Sam Jackson",
+  "Pat Anderson",
+  "Lisa Chen",
+  "Alex Garcia",
+  "Karen Lee",
+  "Tom Wilson",
+  "Nancy White",
+  "Admin",
+  "System"
+ ],
+ "map|bronze.tickets_raw|submitted_by|jane doe|2e94962c": {
+  "raw_value": "jane doe",
+  "value": "Jane Doe",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|submitted_by|john smith|2e94962c": {
+  "raw_value": "john smith",
+  "value": "John Smith",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|submitted_by|david kim|2e94962c": {
+  "raw_value": "david kim",
+  "value": "David Kim",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|submitted_by|chris taylor|2e94962c": {
+  "raw_value": "chris taylor",
+  "value": "Chris Taylor",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|submitted_by|emily brown|2e94962c": {
+  "raw_value": "emily brown",
+  "value": "Emily Brown",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|submitted_by|m. johnson|2e94962c": {
+  "raw_value": "m. johnson",
+  "value": "Michael Johnson",
+  "why": "Initial M and surname Johnson match",
+  "confidence": "medium"
+ },
+ "map|bronze.tickets_raw|submitted_by|jordan rivera|2e94962c": {
+  "raw_value": "jordan rivera",
+  "value": "Jordan Rivera",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|submitted_by|robert martinez|2e94962c": {
+  "raw_value": "robert martinez",
+  "value": "Robert Martinez",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|submitted_by|s. williams|2e94962c": {
+  "raw_value": "s. williams",
+  "value": "Sarah Williams",
+  "why": "Initial S and surname Williams match",
+  "confidence": "medium"
+ },
+ "map|bronze.tickets_raw|submitted_by|j. smith|2e94962c": {
+  "raw_value": "j. smith",
+  "value": "John Smith",
+  "why": "Initial J and surname Smith match",
+  "confidence": "medium"
+ },
+ "map|bronze.tickets_raw|submitted_by|sam jackson|2e94962c": {
+  "raw_value": "sam jackson",
+  "value": "Sam Jackson",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|submitted_by|sarah williams|2e94962c": {
+  "raw_value": "sarah williams",
+  "value": "Sarah Williams",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|submitted_by|j. doe|2e94962c": {
+  "raw_value": "j. doe",
+  "value": "Jane Doe",
+  "why": "Initial J and surname Doe match",
+  "confidence": "medium"
+ },
+ "map|bronze.tickets_raw|submitted_by|pat anderson|2e94962c": {
+  "raw_value": "pat anderson",
+  "value": "Pat Anderson",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|submitted_by|r. martinez|2e94962c": {
+  "raw_value": "r. martinez",
+  "value": "Robert Martinez",
+  "why": "Initial R and surname Martinez match",
+  "confidence": "medium"
+ },
+ "map|bronze.tickets_raw|submitted_by|michael johnson|2e94962c": {
+  "raw_value": "michael johnson",
+  "value": "Michael Johnson",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|submitted_by|e. brown|2e94962c": {
+  "raw_value": "e. brown",
+  "value": "Emily Brown",
+  "why": "Initial E and surname Brown match",
+  "confidence": "medium"
+ },
+ "map|bronze.tickets_raw|submitted_by|lisa chen|2e94962c": {
+  "raw_value": "lisa chen",
+  "value": "Lisa Chen",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|submitted_by|c. taylor|2e94962c": {
+  "raw_value": "c. taylor",
+  "value": "Chris Taylor",
+  "why": "Initial C and surname Taylor match",
+  "confidence": "medium"
+ },
+ "map|bronze.tickets_raw|submitted_by|l. chen|2e94962c": {
+  "raw_value": "l. chen",
+  "value": "Lisa Chen",
+  "why": "Initial L and surname Chen match",
+  "confidence": "medium"
+ },
+ "map|bronze.tickets_raw|submitted_by|a. garcia|2e94962c": {
+  "raw_value": "a. garcia",
+  "value": "Alex Garcia",
+  "why": "Initial A and surname Garcia match",
+  "confidence": "medium"
+ },
+ "map|bronze.tickets_raw|submitted_by|alex garcia|2e94962c": {
+  "raw_value": "alex garcia",
+  "value": "Alex Garcia",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|submitted_by|t. wilson|2e94962c": {
+  "raw_value": "t. wilson",
+  "value": "Tom Wilson",
+  "why": "Initial T and surname Wilson match",
+  "confidence": "medium"
+ },
+ "map|bronze.tickets_raw|submitted_by|karen lee|2e94962c": {
+  "raw_value": "karen lee",
+  "value": "Karen Lee",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|submitted_by|mike johnson|2e94962c": {
+  "raw_value": "mike johnson",
+  "value": "Michael Johnson",
+  "why": "Mike is nickname for Michael",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|submitted_by|d. kim|2e94962c": {
+  "raw_value": "d. kim",
+  "value": "David Kim",
+  "why": "Initial D and surname Kim match",
+  "confidence": "medium"
+ },
+ "map|bronze.tickets_raw|submitted_by|tom wilson|2e94962c": {
+  "raw_value": "tom wilson",
+  "value": "Tom Wilson",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|submitted_by|bob martinez|2e94962c": {
+  "raw_value": "bob martinez",
+  "value": "Robert Martinez",
+  "why": "Bob is nickname for Robert",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|submitted_by|nancy white|2e94962c": {
+  "raw_value": "nancy white",
+  "value": "Nancy White",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|submitted_by|k. lee|2e94962c": {
+  "raw_value": "k. lee",
+  "value": "Karen Lee",
+  "why": "Initial K and surname Lee match",
+  "confidence": "medium"
+ },
+ "map|bronze.tickets_raw|submitted_by|test|2e94962c": {
+  "raw_value": "test",
+  "value": "unknown",
+  "why": "Test placeholder, not a listed person",
+  "confidence": "medium"
+ },
+ "map|bronze.tickets_raw|submitted_by|admin|2e94962c": {
+  "raw_value": "admin",
+  "value": "Admin",
+  "why": "Exact match ignoring case",
+  "confidence": "high"
+ },
+ "map|bronze.tickets_raw|submitted_by|system|2e94962c": {
+  "raw_value": "system",
+  "value": "System",
+  "why": "Exact match ignoring case",
   "confidence": "high"
  }
 }

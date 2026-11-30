@@ -1,0 +1,160 @@
+field,raw_value,value,why
+category,security,security,Exact match to target
+category,plumbing,plumbing,Exact match to target
+category,pest control,pest control,Exact match to target
+category,cleaning,cleaning,Exact match to target
+category,elevator,elevator,Exact match to target
+category,electrical,electrical,Exact match to target
+category,fire safety,fire safety,Exact match to target
+category,general maintenance,general maintenance,Exact match to target
+category,janitorial,cleaning,Janitorial work is cleaning
+category,network,network,Exact match to target
+category,exterminator,pest control,Exterminators do pest control
+category,pest,pest control,Short form of pest control
+category,hvac,hvac,Exact match to target
+category,sprinkler,fire safety,Sprinklers are fire suppression systems
+category,plumbing issue,plumbing,Plumbing with issue suffix
+category,fire/safety,fire safety,Punctuation variant of fire safety
+category,housekeeping,cleaning,Housekeeping means cleaning
+category,fire alarm,fire safety,Fire alarms are fire safety equipment
+category,access control,access control,Exact match to target
+category,misc,other,Misc means miscellaneous/other
+category,badge/access,access control,Badge access is access control
+category,maintenance,general maintenance,Shortened general maintenance
+category,water issue,plumbing,Water problems typically plumbing
+category,water/plumbing,plumbing,Includes plumbing explicitly
+category,other,other,Exact match to target
+category,vertical transport,elevator,Vertical transport means elevators
+category,lift,elevator,Lift is a synonym for elevator
+category,elevator/escalator,elevator,Elevator named first in the pair
+category,security systems,security,Security with systems suffix
+category,electrical systems,electrical,Electrical with systems suffix
+category,connectivity,network,Connectivity refers to network
+category,it/network,network,Includes network explicitly
+category,general,general maintenance,Short form of general maintenance
+category,it,network,IT closest to network target
+category,power,electrical,Power relates to electrical
+category,elec,electrical,Abbreviation of electrical
+category,power issue,electrical,Power problems are electrical
+category,wifi,network,WiFi is network service
+category,it support,network,IT support closest to network
+category,climate control,hvac,Climate control is HVAC
+category,air conditioning,hvac,Air conditioning is HVAC
+category,heating/cooling,hvac,Heating and cooling is HVAC
+category,ac,hvac,AC abbreviation for air conditioning
+category,a/c,hvac,A/C abbreviation for air conditioning
+category,hvac system,hvac,HVAC with system suffix
+category,heating cooling,hvac,Heating cooling is HVAC
+category,bugs in office remote site beta,pest control,Bugs indicate pest issue
+category,cold,hvac,"Temperature complaint, vague"
+category,restrooms on 7 floor haven't been serviced today.,cleaning,Restroom servicing is cleaning
+category,bird droppings on parking garage entrance canopy. looks unpr,cleaning,Droppings need cleaning; could be pest
+category,breaker keeps tripping in server room 696. critical — affect,electrical,Breaker tripping is electrical
+category,elevator a-001 stuck between floors 4 and 12. no one inside,elevator,Elevator stuck
+category,elevator buttons for floor 1 not responding. hq floor 1.,elevator,Elevator buttons issue
+category,elevator e-048 stuck between floors 2 and 9. no one inside (,elevator,Elevator stuck
+category,elevator making grinding noise. annex east main elevator.,elevator,Elevator noise
+category,elevator making grinding noise. annex west main elevator.,elevator,Elevator noise
+category,elevator out of order again parking garage,elevator,Elevator out of order
+category,"emergency exit sign burnt out, hq floor 2 6 floor east stair",fire safety,Emergency exit sign is life-safety equipment
+category,"emergency exit sign burnt out, main office 8 floor east stai",fire safety,Emergency exit sign is life-safety equipment
+category,faucet in remote site alpha kitchen won't turn off completel,plumbing,Faucet issue
+category,"fire extinguisher expired in hallway near room 470, tower b.",fire safety,Fire extinguisher expired
+category,furniture request — need 3 additional chairs for room 778.,other,Furniture request fits no specific category
+category,hot water not working in annex east. multiple sinks affected,plumbing,Hot water supply issue
+category,hot water not working in building 7. multiple sinks affected,plumbing,Hot water supply issue
+category,hot water not working in cafeteria block. multiple sinks aff,plumbing,Hot water supply issue
+category,hot water not working in tower b. multiple sinks affected.,plumbing,Hot water supply issue
+category,need access card programmed for new employee starting monday,access control,Access card programming
+category,need more outlets in conf room 387,electrical,Outlets request is electrical
+category,need more outlets in conf room 861,electrical,Outlets request is electrical
+category,network jack at desk 301 not active. new hire needs connecti,network,Network jack inactive
+category,pipe burst,plumbing,Burst pipe
+category,restrooms on 2 floor haven't been serviced today.,cleaning,Restroom servicing is cleaning
+category,security camera a-040 offline since yesterday. covers parkin,security,Security camera offline
+category,security camera e-049 offline since yesterday. covers parkin,security,Security camera offline
+category,smoke detector beeping tower a,fire safety,Smoke detector issue
+category,temperature control issue in conference room 379. the thermo,hvac,Thermostat/temperature control
+category,temperature control issue in conference room 618. the thermo,hvac,Thermostat/temperature control
+category,the ac unit on 6 floor is not working. room temp is around 5,hvac,AC unit not working
+category,toilet in 7 floor men's restroom is overflowing. urgent.,plumbing,Overflowing toilet
+category,trash overflowing in kitchen area annex west,cleaning,Trash overflow needs cleaning
+category,trash overflowing in kitchen area cafeteria block,cleaning,Trash overflow needs cleaning
+category,trash overflowing in kitchen area hq floor 1,cleaning,Trash overflow needs cleaning
+category,unit c-050 cycling on and off every few minutes. coils might,hvac,"Unit cycling, coils mentioned"
+category,unit h-008 cycling on and off every few minutes. coils might,hvac,"Unit cycling, coils mentioned"
+category,vpn issues from hq floor 1 conference room. can't connect to,network,VPN connectivity issue
+category,vpn issues from remote site alpha conference room. can't con,network,VPN connectivity issue
+category,vpn issues from warehouse north conference room. can't conne,network,VPN connectivity issue
+category,"wasp nest forming on hq floor 3 exterior, near entrance.",pest control,Wasp nest
+category,"water leak detected in ceiling tiles, building 7 room 805. a",plumbing,Water leak in ceiling
+category,wheelchair-accessible elevator in annex east has expired ins,elevator,Elevator with expired inspection
+category,"wifi down on 4 floor, building 7. multiple users affected.",network,Wifi outage
+category,window cracked hq floor 2 6 floor,general maintenance,Cracked window repair
+priority,critical,critical,Exact match to target critical
+priority,high,high,Exact match to target high
+priority,low,low,Exact match to target low
+priority,medium,medium,Exact match to target medium
+priority,med,medium,Common abbreviation of medium
+priority,hi,high,Common abbreviation of high
+priority,normal,medium,Normal usually denotes the middle priority level
+priority,lo,low,Common abbreviation of low
+priority,crit,critical,Common abbreviation of critical
+priority,urgent!!!,critical,Emphatic urgency suggests top priority
+priority,asap,high,Implies time pressure but not clearly critical
+status,in progress,In Progress,Case-insensitive exact match to target
+status,pending vendor,Pending Vendor,Case-insensitive exact match to target
+status,escalated,Escalated,Case-insensitive exact match to target
+status,open,Open,Case-insensitive exact match to target
+status,closed,Closed,Case-insensitive exact match to target
+status,resolved,Resolved,Case-insensitive exact match to target
+building,remote site beta,Remote Site Beta,Exact match ignoring case
+building,hq floor 1,HQ Floor 1,Exact match ignoring case
+building,remote site alpha,Remote Site Alpha,Exact match ignoring case
+building,data center 1,Data Center 1,Exact match ignoring case
+building,hq floor 2,HQ Floor 2,Exact match ignoring case
+building,building 7,Building 7,Exact match ignoring case
+building,building 3,Building 3,Exact match ignoring case
+building,main office,Main Office,Exact match ignoring case
+building,tower a,Tower A,Exact match ignoring case
+building,warehouse north,Warehouse North,Exact match ignoring case
+building,annex west,Annex West,Exact match ignoring case
+building,cafeteria block,Cafeteria Block,Exact match ignoring case
+building,parking garage,Parking Garage,Exact match ignoring case
+building,annex east,Annex East,Exact match ignoring case
+building,hq floor 3,HQ Floor 3,Exact match ignoring case
+building,warehouse south,Warehouse South,Exact match ignoring case
+building,tower b,Tower B,Exact match ignoring case
+building,test building,Test Building,Exact match ignoring case
+submitted_by,jane doe,Jane Doe,Exact match ignoring case
+submitted_by,john smith,John Smith,Exact match ignoring case
+submitted_by,david kim,David Kim,Exact match ignoring case
+submitted_by,chris taylor,Chris Taylor,Exact match ignoring case
+submitted_by,emily brown,Emily Brown,Exact match ignoring case
+submitted_by,m. johnson,Michael Johnson,Initial M and surname Johnson match
+submitted_by,jordan rivera,Jordan Rivera,Exact match ignoring case
+submitted_by,robert martinez,Robert Martinez,Exact match ignoring case
+submitted_by,s. williams,Sarah Williams,Initial S and surname Williams match
+submitted_by,j. smith,John Smith,Initial J and surname Smith match
+submitted_by,sam jackson,Sam Jackson,Exact match ignoring case
+submitted_by,sarah williams,Sarah Williams,Exact match ignoring case
+submitted_by,j. doe,Jane Doe,Initial J and surname Doe match
+submitted_by,pat anderson,Pat Anderson,Exact match ignoring case
+submitted_by,r. martinez,Robert Martinez,Initial R and surname Martinez match
+submitted_by,michael johnson,Michael Johnson,Exact match ignoring case
+submitted_by,e. brown,Emily Brown,Initial E and surname Brown match
+submitted_by,lisa chen,Lisa Chen,Exact match ignoring case
+submitted_by,c. taylor,Chris Taylor,Initial C and surname Taylor match
+submitted_by,l. chen,Lisa Chen,Initial L and surname Chen match
+submitted_by,a. garcia,Alex Garcia,Initial A and surname Garcia match
+submitted_by,alex garcia,Alex Garcia,Exact match ignoring case
+submitted_by,t. wilson,Tom Wilson,Initial T and surname Wilson match
+submitted_by,karen lee,Karen Lee,Exact match ignoring case
+submitted_by,mike johnson,Michael Johnson,Mike is nickname for Michael
+submitted_by,d. kim,David Kim,Initial D and surname Kim match
+submitted_by,tom wilson,Tom Wilson,Exact match ignoring case
+submitted_by,bob martinez,Robert Martinez,Bob is nickname for Robert
+submitted_by,nancy white,Nancy White,Exact match ignoring case
+submitted_by,k. lee,Karen Lee,Initial K and surname Lee match
+submitted_by,admin,Admin,Exact match ignoring case
+submitted_by,system,System,Exact match ignoring case

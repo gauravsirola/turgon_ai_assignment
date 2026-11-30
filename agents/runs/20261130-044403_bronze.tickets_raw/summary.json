@@ -1,0 +1,17 @@
+{
+ "table": "bronze.tickets_raw",
+ "model": "claude-sonnet-5-5",
+ "turns": 8,
+ "seconds": 106,
+ "usd": 0.2272,
+ "submitted": true,
+ "input_tokens": 18,
+ "output_tokens": 13647,
+ "cache_read_tokens": 87411,
+ "cache_write_tokens": 21200,
+ "limits": [
+  20,
+  300,
+  1.0
+ ]
+}

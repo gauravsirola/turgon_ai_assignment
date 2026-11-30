@@ -1,0 +1,38 @@
+table: silver_next.tickets
+key: ticket_id   # unique among well-formed ids (10258 non-placeholder rows, 0 repeats); 22 rows have a blank/N/A/NULL id
+quarantine:
+  - reason: ticket_id missing or malformed (blank 8, 'N/A' 9, 'NULL' 5, bare numbers 4 = 26 rows). Cannot be keyed; bare numbers (15, 20, 90, 97) are also test rows (descriptions 'asdf', '???', 'IGNORE THIS ROW').
+    where: "upper(trim(ticket_id)) !~ '^TKT-[0-9]+$' or ticket_id is null"
+  - reason: Test/junk rows that carry a well-formed id (4 rows, e.g. TKT-11208 'IGNORE THIS ROW', TKT-11228/11229 'asdfasdfasdf', TKT-11203 'duplicate entry please delete'). Category 'test'/'asdf'/'NULL'/'unknown', building 'unknown'/'test building', submitted_by 'test'/'system'/'admin'.
+    where: "description ~* '(asdfasdf|ignore this row|duplicate entry please delete)' or lower(submitted_by)='test' or lower(building) like 'test%' or lower(category) in ('test','asdf','delete me')"
+columns:
+  ticket_id: {type: text, format: '^TKT-[0-9]+$', unique: true, not_null: true}
+  created_at: {type: timestamp, null_markers: ['', 'TBD', 'asap', 'not a date', '00/00/0000'], note: "30 raw values unparseable become null (15 text junk, 7 blank, 8 '00/00/0000'). Slash and dash dates are month-first (1450 slash dates have 2nd field >12, 0 have 1st >12). Timezone of source assumed UTC.", range: ['2023-12-31', '2025-06-30']}
+  resolved_at: {type: timestamp, null_markers: ['', '???', 'pending'], note: "blank for 4939 rows; 22 other junk values become null", range: ['2024-01-01', '2025-07-31']}
+  category: {allowed: [security, plumbing, pest control, cleaning, elevator, electrical, fire safety, general maintenance, network, hvac, access control, other], via: crosswalk, note: "26 rows map to unknown and become null; 'it'/'it support' (282 rows) to network and 'cold' (2) to hvac are low confidence"}
+  priority: {allowed: [low, medium, high, critical], via: crosswalk, note: "10 rows ('???', 'null') become null; 1080 blanks are null; 'asap' (8) and 'urgent!!!' (10) need a decision"}
+  status: {allowed: [Open, In Progress, Escalated, Pending Vendor, Resolved, Closed], via: crosswalk, note: "20 rows (NULL, unknown, ???) become null"}
+  building: {allowed: 17 named sites, via: crosswalk, note: "19 rows ('???', 'unknown') become null; 'Test Building' (5 rows) is quarantined"}
+  description: {type: text, null_markers: ['', 'NULL'], note: "117 blank; 119 rows are just 'cold' and 4 are 'AC' (too short to verify)"}
+  submitted_by: {via: crosswalk, note: "initials and case variants merged (e.g. 'R. Martinez' to Robert Martinez); 'test' (11) becomes null; Admin (7) and System (5) kept"}
+  assigned_to: {allowed: [maintenance team, vendor tech, ABC Mechanical, overnight crew, PestPro Services, Joe (in-house), CityWide Electric], null_markers: ['']}
+  resolution_notes: {type: text, null_markers: ['']}
+  cost: {type: numeric(12,2), min: 0, null_markers: ['', 'N/A', 'TBD', 'error', 'NULL'], note: "'$' prefix stripped (993 rows); negative sentinels -1/-999 (195) become null; 0 (295) kept but flagged in questions; max 14996.24, observed minimum positive value 100"}
+  sla_hours: {type: int, allowed: [4, 8, 24, 48, 72], null_markers: ['', 'N/A', 'NULL'], note: "sentinels 0 (484), 999 (557), -1 (9) become null"}
+cross_column:
+  - name: resolved_before_created
+    columns: [created_at, resolved_at]
+    severity: error
+    sql: "select count(*) from silver_next.tickets where resolved_at < created_at"   # 1866 of 5319 rows with both timestamps. Flag only; neither timestamp is repaired.
+  - name: open_status_with_resolved_at
+    columns: [status, resolved_at]
+    severity: warn
+    sql: "select count(*) from silver_next.tickets where status in ('Open','In Progress','Escalated','Pending Vendor') and resolved_at is not null"   # about 2127 raw rows
+  - name: closed_status_without_resolved_at
+    columns: [status, resolved_at]
+    severity: warn
+    sql: "select count(*) from silver_next.tickets where status in ('Resolved','Closed') and resolved_at is null"   # about 100 raw rows
+  - name: resolved_by_differs_from_assignee
+    columns: [resolution_notes, assigned_to]
+    severity: warn
+    sql: "select count(*) from silver_next.tickets where resolution_notes ~ '^Resolved by ' and assigned_to is not null and resolution_notes <> 'Resolved by '||assigned_to||'.'"   # raw: 803 notes of this form, 716 not equal to the assignee, of which 243 have a blank assignee (the other 473 name a different party)
