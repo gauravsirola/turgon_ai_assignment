@@ -154,7 +154,6 @@ category,vertical transport,elevator,Vertical transport means elevators
 - **Run metrics:** turns, seconds, cost, tool calls and tool errors, from `transcript.jsonl` and `summary.json`
 - **SQL quality:** check every `run_sql` query with a standard SQL tool (Postgres `EXPLAIN`, or a linter such as `sqlfluff`): valid, planner cost, duplicates, results cut at the 50-row cap
 - **Output quality:** `contract.yaml` parses, typed SQL runs on real rows, crosswalk and known-issue recall against the golden answer
-- **Promotion gate:** several runs per case, compare mean and spread to the baseline, block a change that regresses
 
 ## 4. How to run
 
