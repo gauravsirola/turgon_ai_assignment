@@ -1,0 +1,42 @@
+checks:
+  - name: signal_sla_known_half
+    severity: error
+    sql: >
+      select (avg((sla_hours is null)::int) > 0.5)::int
+      from silver_next.tickets
+  - name: signal_resolved_at_known_40pct
+    severity: error
+    sql: >
+      select (avg((resolved_at is null)::int) > 0.6)::int
+      from silver_next.tickets
+  - name: signal_resolved_order_sane
+    severity: warn
+    sql: >
+      select (avg(flag_resolved_before_created::int)
+        filter (where resolved_at is not null) > 0.1)::int
+      from silver_next.tickets
+  - name: signal_cost_known_40pct
+    severity: error
+    sql: select (avg((cost is null)::int) > 0.6)::int from silver_next.tickets
+  - name: fact_matches_silver
+    severity: error
+    sql: >
+      select abs((select count(*) from gold_next.fact_ticket)
+        - (select count(*) from silver_next.tickets))
+  - name: agg_sla_accounts_for_every_ticket
+    severity: error
+    sql: >
+      select abs((select sum(tickets + excluded_unclean)
+        from gold_next.agg_sla_assignee)
+        - (select count(*) from gold_next.fact_ticket))
+  - name: agg_cost_accounts_for_every_ticket
+    severity: error
+    sql: >
+      select abs((select sum(tickets + excluded_unclean)
+        from gold_next.agg_cost_vendor)
+        - (select count(*) from gold_next.fact_ticket))
+  - name: agg_monthly_matches_fact
+    severity: error
+    sql: >
+      select abs((select sum(tickets) from gold_next.agg_monthly)
+        - (select count(*) from gold_next.fact_ticket))
